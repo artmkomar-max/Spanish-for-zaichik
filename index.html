@@ -4,404 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f8f6">
-<title>¡Hola! — Español desde cero</title>
-<meta name="claude:search" content="Interactive Spanish lesson 1 for Russian-speaking beginners (A0 to A1): pronouns, word order, negation and questions, with vocabulary flashcards, a short dialogue, exercises with audio and a mini test. Light green design. Similar to a Duolingo-style mini course.">
+<title>Español desde cero — уроки</title>
 <style>
-:root{--bg:#f7f8f6;--paper:#fff;--ink:#202722;--muted:#6d7770;--line:#e4e9e4;--green:#244d3b;--green2:#eaf2ed;--gold:#e8c879;--red:#a33d36;--shadow:0 12px 35px rgba(27,45,34,.06)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:max(26px,env(safe-area-inset-top)) 22px calc(70px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.03em}.mark{width:36px;height:36px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-weight:800}.tag{font-size:12px;color:var(--green);background:var(--green2);padding:6px 10px;border-radius:999px;font-weight:700;letter-spacing:.04em}
-.hero{background:var(--green);color:#fff;border-radius:24px;padding:34px 36px;display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:center;box-shadow:var(--shadow)}
-.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#c9d9ce;font-weight:700}.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.04;letter-spacing:-.055em;margin:12px 0}.hero p{color:#dce7df;max-width:560px;margin:0}.hero-art{justify-self:end;width:190px;height:150px;border:1px solid rgba(255,255,255,.2);border-radius:20px;display:grid;place-items:center;background:rgba(255,255,255,.07);font-size:62px}
-.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:#dce7df;font-size:13px}.layout{display:grid;grid-template-columns:260px 1fr;gap:24px;margin-top:24px;align-items:start}
-.sidebar,.content-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.sidebar{padding:18px;position:sticky;top:18px}.side-title{font-size:12px;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.1em;margin:2px 0 12px}
-.nav{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:11px;color:var(--ink);margin:3px 0}.nav:hover,.nav.active{background:var(--green2)}.nav .num{width:27px;height:27px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:750;color:var(--muted);flex-shrink:0}.nav.active .num{background:var(--green);color:white;border-color:var(--green)}.nav small{display:block;color:var(--muted);font-size:11px}.progress-wrap{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.progress-head{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}.bar{height:7px;background:#edf0ed;border-radius:9px;overflow:hidden}.bar>span{display:block;height:100%;background:#6f9a7e;width:0%;transition:width .25s}
-.content-card{padding:30px;min-height:600px}.section{display:none}.section.active{display:block}.section-kicker{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#65806e;font-weight:800}.section h2{font-size:30px;letter-spacing:-.04em;margin:6px 0 8px}.lead{color:var(--muted);margin-top:0;max-width:720px}.callout{background:#f2f6f2;border-left:3px solid #72977b;padding:14px 16px;border-radius:0 12px 12px 0;margin:20px 0}.rule{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.rule>div{border:1px solid var(--line);border-radius:13px;padding:15px}.rule strong{display:block;margin-bottom:5px}.muted{color:var(--muted)}.example{padding:13px 15px;border:1px solid var(--line);border-radius:12px;margin:9px 0;display:flex;justify-content:space-between;gap:15px;align-items:center}.example b{font-size:17px}.translation{color:var(--muted);font-size:14px;text-align:right}.table{width:100%;border-collapse:collapse;margin:15px 0}.table th,.table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}.table th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.pill{display:inline-block;background:#f0f3f0;padding:3px 8px;border-radius:7px;font-size:12px;color:#46564b}
-.task{border:1px solid var(--line);border-radius:15px;padding:18px;margin:17px 0}.task h3{margin:0 0 5px;font-size:17px}.task p{margin:4px 0 13px;color:var(--muted);font-size:14px}.options{display:grid;gap:8px}.option{border:1px solid var(--line);background:#fff;text-align:left;border-radius:10px;padding:11px 13px}.option:hover{border-color:#9bb6a2}.option.selected{border-color:var(--green);background:var(--green2)}.option.correct{border-color:#5a916a;background:#eef7ef}.option.wrong{border-color:#c77a72;background:#fff2f0}.feedback{margin-top:11px;font-size:14px;min-height:22px}.feedback.good{color:#35734a}.feedback.bad{color:var(--red)}
-.text-answer{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 13px;outline:none}.text-answer:focus{border-color:#71977b;box-shadow:0 0 0 3px #eaf2ed}.btn{border:0;background:var(--green);color:white;border-radius:10px;padding:10px 16px;font-weight:700}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{background:#eef2ee;color:var(--green)}.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.builder{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:10px;border:1px dashed #b9c8bc;border-radius:12px;margin:12px 0}.chip{border:1px solid #dce5dd;background:#f4f7f4;padding:7px 11px;border-radius:9px}.chip:disabled{opacity:.35}.built{font-weight:750;color:var(--green);min-height:24px}.footer-nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
-.tip{font-size:13px;color:var(--muted)}.complete{display:inline-flex;align-items:center;gap:7px;color:#36734b;font-size:13px;font-weight:700}.hidden{display:none!important}
-@media(max-width:760px){.shell{padding:15px 13px 45px}.hero{grid-template-columns:1fr;padding:25px}.hero-art{display:none}.layout{grid-template-columns:1fr}.sidebar{position:static}.navlist{display:grid;grid-template-columns:1fr 1fr}.sidebar .side-title{margin-bottom:8px}.content-card{padding:21px 17px}.rule{grid-template-columns:1fr}.example{align-items:flex-start;flex-direction:column}.translation{text-align:left}}
-
-:root{color-scheme:light}
-.option,.chip,.btn.secondary{color:var(--ink)}.btn.secondary{color:var(--green)}
-.option.correct,.option.wrong,.option.selected{color:var(--ink)}
-.video{display:flex;align-items:center;gap:14px;margin:22px 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#f2f6f2;color:var(--ink);text-decoration:none}.video:hover{border-color:#9bb6a2}.video .play{width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;flex-shrink:0}.video small{display:block;color:var(--muted)}
-.more{margin-top:26px;padding-top:6px;border-top:1px solid var(--line)}.more h3{margin-bottom:4px}
-.speak{border:0;background:#eef2ee;border-radius:8px;padding:2px 8px;margin-left:8px;color:var(--ink);font-size:13px}.speak:hover{background:#dfeae2}.say-btn{margin-bottom:10px}
-.dline{display:flex;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer}.dline .who{font-weight:750;color:var(--green);min-width:54px}.dline small{display:block;color:var(--muted);margin-top:2px}
-.fc{border:1px solid var(--line);border-radius:16px;padding:34px 20px;text-align:center;font-size:28px;font-weight:700;cursor:pointer;background:#f7faf7;color:var(--ink);width:100%;min-height:120px}.fc small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:8px}
-.mcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mcols .option.sel{border-color:var(--green);background:var(--green2)}.mcols .option:disabled{opacity:1}
-.greet{margin-top:16px;color:#dce7df;font-size:14px}.greet input{padding:6px 10px;border-radius:8px;border:0;margin-right:6px}.greet button{padding:6px 10px;border-radius:8px;border:0;background:var(--gold);color:#202722;font-weight:700}
-textarea.text-answer{min-height:46px;resize:vertical}.mist button{margin:3px 6px 3px 0}
+:root{color-scheme:light;--bg:#f7f8f6;--paper:#fff;--ink:#202722;--muted:#6d7770;--line:#e4e9e4;--green:#244d3b;--green2:#eaf2ed;--shadow:0 12px 35px rgba(27,45,34,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.shell{max-width:860px;margin:auto;padding:max(26px,env(safe-area-inset-top)) 22px calc(60px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.03em}
+.mark{width:36px;height:36px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}
+.muted{color:var(--muted)}
+.hero{background:var(--green);color:#fff;border-radius:24px;padding:34px 36px;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(32px,6vw,50px);line-height:1.06;letter-spacing:-.05em;margin:0 0 12px}
+.hero p{color:#dce7df;max-width:560px;margin:0}
+.hero .greet{margin-top:14px;font-size:14px;color:#c9d9ce}
+h2{font-size:22px;letter-spacing:-.03em;margin:34px 0 14px}
+.lesson{display:flex;align-items:center;gap:16px;padding:18px 20px;margin:12px 0;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);color:var(--ink);text-decoration:none}
+a.lesson:hover{border-color:#9bb6a2}
+.num{width:42px;height:42px;border-radius:12px;background:var(--green2);color:var(--green);display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.info{flex:1;min-width:0}
+.info b{display:block;font-size:17px}
+.info span{color:var(--muted);font-size:14px}
+.bar{height:6px;background:#edf0ed;border-radius:9px;overflow:hidden;margin-top:9px}
+.bar>i{display:block;height:100%;width:0;background:#6f9a7e}
+.badge{font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--green2);color:var(--green);white-space:nowrap}
+.lesson.soon{opacity:.6}
+.lesson.soon .num{background:#f0f3f0;color:var(--muted)}
+.lesson.soon .badge{background:#f0f3f0;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="shell">
-  <header class="top">
-    <div class="brand"><div class="mark">¡</div><span>ESPAÑOL <span class="muted">/ desde cero</span></span></div>
-    <span class="tag">NIVEL A0 → A1</span>
-  </header>
+  <header class="top"><div class="brand"><div class="mark">¡</div><span>ESPAÑOL <span class="muted">/ desde cero</span></span></div></header>
+
   <section class="hero">
-    <div>
-      <div class="eyebrow">Tu pequeño curso de español</div>
-      <h1>¡Vamos a<br>construir frases!</h1>
-      <p>Aprende a ordenar palabras, decir lo que piensas y hacer preguntas sencillas. Paso a paso, sin memorizar reglas sin sentido.</p>
-      <div class="meta"><span>◷ 20–25 min</span><span>▤ Lección 01</span><span>✦ Principiante</span></div><div class="greet" id="greet"></div>
-    </div>
-    <div class="hero-art" aria-hidden="true">¿¡</div>
+    <h1>¡Vamos a aprender español!</h1>
+    <p>Небольшой курс с нуля: короткая теория, примеры, задания, карточки и озвучка. Выбери урок и продолжай с того места, где остановилась.</p>
+    <div class="greet" id="greet"></div>
   </section>
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="side-title">Lección 01 · Contenido</div>
-      <div class="navlist">
-        <button class="nav active" data-go="intro"><span class="num">01</span><span>Empezamos<small>Что будем изучать</small></span></button>
-        <button class="nav" data-go="pronouns"><span class="num">02</span><span>Pronombres<small>Кто выполняет действие</small></span></button>
-        <button class="nav" data-go="order"><span class="num">03</span><span>Orden de palabras<small>Порядок слов</small></span></button>
-        <button class="nav" data-go="negation"><span class="num">04</span><span>La negación<small>Как сказать «не»</small></span></button>
-        <button class="nav" data-go="questions"><span class="num">05</span><span>Preguntas<small>Как задавать вопросы</small></span></button>
-        <button class="nav" data-go="vocab"><span class="num">06</span><span>Vocabulario<small>Слова урока и карточки</small></span></button><button class="nav" data-go="dialog"><span class="num">07</span><span>Diálogo<small>Мини-диалог</small></span></button><button class="nav" data-go="practice"><span class="num">08</span><span>Práctica<small>Проверим себя</small></span></button>
-        <button class="nav" data-go="final"><span class="num">09</span><span>Mini test<small>Итог урока</small></span></button><button class="nav" data-go="home"><span class="num">10</span><span>Tarea<small>Домашнее задание</small></span></button>
-      </div>
-      <div class="progress-wrap">
-        <div class="progress-head"><span>Прогресс урока</span><strong id="progressText">0%</strong></div>
-        <div class="bar"><span id="progressBar"></span></div>
-        <p class="tip" id="progressHint">Пройди разделы и упражнения.</p>
-      </div>
-    </aside>
-    <main class="content-card">
-      <section class="section active" id="intro">
-        <div class="section-kicker">01 · Introducción</div>
-        <h2>¡Empezamos!</h2>
-        <p class="lead">В этом уроке ты научишься собирать простые испанские предложения. Алфавит и приветствия мы пропускаем — сразу переходим к тому, как работает язык.</p>
-        <div class="callout"><strong>Главная идея:</strong> чтобы сказать что-то по-испански, не нужно переводить каждое русское слово отдельно. Нужно понять порядок слов и роль каждого слова в предложении.</div>
-        <h3>В конце урока ты сможешь:</h3>
-        <ul><li>использовать местоимения «я», «ты», «он», «мы»;</li><li>собирать простые предложения;</li><li>делать предложение отрицательным;</li><li>задавать простые вопросы.</li></ul>
-        <div class="example"><b>Yo estudio español.</b><span class="translation">Я изучаю испанский.</span></div>
-        <div class="example"><b>¿Tú vives en Alicante?</b><span class="translation">Ты живёшь в Аликанте?</span></div>
-        <div class="example"><b>No entiendo.</b><span class="translation">Я не понимаю.</span></div>
-        <p class="tip">Важно: глаголы в примерах (estudio, vivo, hablo…) пока просто готовые слова. Во всех заданиях они уже даны, менять их не нужно. Как они изменяются, мы разберём в следующем уроке.</p>
-        <div class="footer-nav"><span></span><button class="btn" data-next="pronouns">Начать урок →</button></div>
-      </section>
 
-      <section class="section" id="pronouns">
-        <div class="section-kicker">02 · Pronombres personales</div>
-        <h2>Кто выполняет действие?</h2>
-        <p class="lead">Местоимения — это слова, которые заменяют имя человека или предмета: я, ты, он, она и так далее.</p>
-        <table class="table"><thead><tr><th>Español</th><th>Русский</th><th>English</th></tr></thead><tbody>
-          <tr><td><b>Yo</b></td><td>Я</td><td>I</td></tr><tr><td><b>Tú</b></td><td>Ты</td><td>You</td></tr><tr><td><b>Él</b></td><td>Он</td><td>He</td></tr><tr><td><b>Ella</b></td><td>Она</td><td>She</td></tr><tr><td><b>Usted</b></td><td>Вы (вежливо)</td><td>You (formal)</td></tr><tr><td><b>Nosotros / Nosotras</b></td><td>Мы</td><td>We</td></tr><tr><td><b>Vosotros / Vosotras</b></td><td>Вы (несколько человек)</td><td>You (plural, Spain)</td></tr><tr><td><b>Ellos / Ellas</b></td><td>Они</td><td>They</td></tr></tbody></table>
-        <div class="callout"><strong>Для Испании:</strong> запомни <b>vosotros / vosotras</b>. Это обычное «вы», когда обращаешься к нескольким людям неформально. В Латинской Америке чаще используют ustedes.</div>
-        <h3>Важное отличие от английского</h3>
-        <p>В английском обычно нельзя убрать подлежащее: <i>I live here</i>. В испанском местоимение часто опускают, потому что окончание глагола уже подсказывает, кто выполняет действие.</p>
-        <div class="example"><b>(Yo) vivo aquí.</b><span class="translation">Я живу здесь.</span></div>
-        <div class="example"><b>(Tú) hablas español.</b><span class="translation">Ты говоришь по-испански.</span></div>
-        <p>Оба варианта правильные. Местоимение добавляют, когда хотят подчеркнуть, кто именно выполняет действие, или чтобы избежать путаницы.</p>
-        
-<h3>Tú или usted?</h3>
-<p>В испанском два способа сказать «ты/вы» одному человеку. <b>Tú</b> — с друзьями, семьёй, ровесниками, детьми. <b>Usted</b> — с незнакомыми, старшими, в официальной обстановке (врач, клиент, сотрудник банка). Глагол после usted стоит в той же форме, что и после él / ella.</p><div class="example"><b>¿Tú hablas inglés?</b><span class="translation">Ты говоришь по-английски?</span></div><div class="example"><b>¿Usted habla inglés?</b><span class="translation">Вы говорите по-английски? (вежливо)</span></div>
-<h3>Род и множественное число</h3>
-<p>Формы <b>nosotras, vosotras, ellas</b> используют, только если вся группа — женщины. Если в группе есть хотя бы один мужчина, говорят <b>nosotros, vosotros, ellos</b>.</p><div class="example"><b>Ellas viven aquí.</b><span class="translation">Они (девушки) живут здесь.</span></div><div class="example"><b>Ana y Pablo trabajan: ellos trabajan.</b><span class="translation">Ана и Пабло работают: они работают.</span></div>
-<div class="callout"><strong>Ударение меняет слово:</strong> <b>él</b> (он) ≠ <b>el</b> (артикль «el libro»); <b>tú</b> (ты) ≠ <b>tu</b> («твой»). Без ударения это совсем другие слова.</div>
-<h3>Почему местоимение можно не говорить?</h3>
-<p>Заглянем немного вперёд: окончание глагола само показывает, кто действует. <b>Запоминать эти формы пока не нужно</b>, подробно разберём их в следующем уроке.</p>
-<table class="table"><thead><tr><th>Местоимение</th><th>Глагол</th><th>Перевод</th></tr></thead><tbody><tr><td>yo</td><td><b>vivo</b></td><td>я живу</td></tr><tr><td>tú</td><td><b>vives</b></td><td>ты живёшь</td></tr><tr><td>él / ella / usted</td><td><b>vive</b></td><td>он / она / вы живёт / живёте</td></tr><tr><td>nosotros</td><td><b>vivimos</b></td><td>мы живём</td></tr><tr><td>vosotros</td><td><b>vivís</b></td><td>вы живёте</td></tr><tr><td>ellos / ellas / ustedes</td><td><b>viven</b></td><td>они живут</td></tr></tbody></table>
-<p>Местоимение нужно, когда хочешь подчеркнуть или противопоставить:</p><div class="example"><b>Yo trabajo, tú estudias.</b><span class="translation">Я работаю, а ты учишься.</span></div><a class="video" href="https://www.youtube.com/results?search_query=%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D0%B5%20%D0%BC%D0%B5%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B2%20%D0%B8%D1%81%D0%BF%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%BC%20%D0%B4%D0%BB%D1%8F%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%D1%8E%D1%89%D0%B8%D1%85%20%D1%83%D1%80%D0%BE%D0%BA" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Видео: личные местоимения в испанском</b><small>Откроется YouTube с подборкой уроков на русском</small></span></a><div class="task" data-task="pronoun">
-          <h3>Comprueba — проверь себя</h3><p>Как по-испански сказать «мы»?</p>
-          <div class="options">
-            <button class="option" data-answer="a">Vosotros</button><button class="option" data-answer="b">Nosotros</button><button class="option" data-answer="c">Ellos</button>
-          </div><div class="feedback"></div>
-        </div>
-        <div class="more"><h3>Закрепим: кто есть кто</h3><div class="task" data-task="pr2"><h3>1. Незнакомому пожилому человеку</h3><p>Как вежливо сказать «вы» одному человеку?</p><div class="options"><button class="option" data-answer="a">Tú</button><button class="option" data-answer="b">Vosotros</button><button class="option" data-answer="c">Usted</button></div><div class="feedback"></div></div><div class="task" data-task="pr3"><h3>2. Группа девушек</h3><p>Как сказать «мы», если в группе только девушки?</p><div class="options"><button class="option" data-answer="a">Nosotras</button><button class="option" data-answer="b">Nosotros</button><button class="option" data-answer="c">Ellas</button></div><div class="feedback"></div></div><div class="task" data-task="pr4"><h3>3. Смешанная группа</h3><p>Ана, Лаура и Пабло. Как сказать «они»?</p><div class="options"><button class="option" data-answer="a">Ellas</button><button class="option" data-answer="b">Ellos</button><button class="option" data-answer="c">Vosotras</button></div><div class="feedback"></div></div><div class="task" data-task="pr5"><h3>4. Ударение</h3><p>Какое слово означает «он»?</p><div class="options"><button class="option" data-answer="a">El</button><button class="option" data-answer="b">Tu</button><button class="option" data-answer="c">Él</button></div><div class="feedback"></div></div><div class="task" data-task="pr6" data-fill="ella" data-expl="Ella — она."><h3>5. Впиши слово</h3><p>«Она» по-испански:</p><input class="text-answer" placeholder="Escribe aquí…"><div class="btn-row"><button class="btn fillcheck">Проверить</button></div><div class="feedback"></div></div><div class="task" data-task="pr7" data-fill="tú" data-expl="Tú — «ты» для друга или ровесника."><h3>6. Впиши слово</h3><p>«Ты» (неформально) по-испански:</p><input class="text-answer" placeholder="Escribe aquí…"><div class="btn-row"><button class="btn fillcheck">Проверить</button></div><div class="feedback"></div></div></div><div class="footer-nav"><button class="btn secondary" data-prev="intro">← Назад</button><button class="btn" data-next="order">Далее →</button></div>
-      </section>
+  <h2>Уроки</h2>
 
-      <section class="section" id="order">
-        <div class="section-kicker">03 · Orden de palabras</div>
-        <h2>Как строить предложение?</h2>
-        <p class="lead">Базовый порядок слов в простом испанском предложении очень похож на английский.</p>
-        <div class="rule">
-          <div><strong>1. Sujeto</strong><span class="muted">Кто? — человек или предмет</span><p><b>Yo</b></p></div>
-          <div><strong>2. Verbo</strong><span class="muted">Что делает?</span><p><b>estudio</b></p></div>
-          <div><strong>3. Complemento</strong><span class="muted">Что? Где? Кого?</span><p><b>español</b></p></div>
-          <div style="background:#f2f6f2"><strong>Frase completa</strong><span class="muted">Готовое предложение</span><p><b>Yo estudio español.</b></p></div>
-        </div>
-        <div class="callout">Схема: <b>КТО + ДЕЙСТВИЕ + ДОПОЛНЕНИЕ</b>. Это хорошая отправная точка. В реальной речи порядок может меняться, но пока пользуемся этой схемой.</div>
-        <h3>Ещё несколько примеров</h3>
-        <div class="example"><b>Ella trabaja aquí.</b><span class="translation">Она работает здесь.</span></div>
-        <div class="example"><b>Nosotros vivimos en España.</b><span class="translation">Мы живём в Испании.</span></div>
-        <div class="example"><b>Mi hermano habla inglés.</b><span class="translation">Мой брат говорит по-английски.</span></div>
-        
-<h3>Дополнения и обстоятельства</h3>
-<p>После глагола обычно идёт то, что отвечает на вопросы «что?», «где?», «когда?». Место и время ставят в конец.</p><div class="example"><b>Estudio español en casa.</b><span class="translation">Я изучаю испанский дома.</span></div><div class="example"><b>Trabajamos aquí ahora.</b><span class="translation">Мы работаем здесь сейчас.</span></div>
-<h3>Существительное и прилагательное</h3>
-<p>В отличие от русского и английского, прилагательное в испанском чаще стоит <b>после</b> существительного.</p><div class="example"><b>Una casa grande.</b><span class="translation">Большой дом.</span></div><div class="example"><b>Un libro interesante.</b><span class="translation">Интересная книга.</span></div>
-<h3>Артикли: el, la, un, una</h3>
-<table class="table"><thead><tr><th></th><th>Определённый</th><th>Неопределённый</th></tr></thead><tbody><tr><td>Мужской род</td><td><b>el</b> libro</td><td><b>un</b> libro</td></tr><tr><td>Женский род</td><td><b>la</b> mesa</td><td><b>una</b> mesa</td></tr></tbody></table>
-<div class="callout"><strong>Подлежащее можно опустить:</strong> <i>Estudio español</i> звучит так же естественно, как <i>Yo estudio español</i>. Порядок остаётся: действие → дополнение.</div><a class="video" href="https://www.youtube.com/results?search_query=%D0%BF%D0%BE%D1%80%D1%8F%D0%B4%D0%BE%D0%BA%20%D1%81%D0%BB%D0%BE%D0%B2%20%D0%B2%20%D0%B8%D1%81%D0%BF%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%BC%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%D1%8E%D1%89%D0%B8%D1%85" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Видео: порядок слов в испанском предложении</b><small>Откроется YouTube с подборкой уроков на русском</small></span></a><div class="task" id="builderTask">
-          <h3>Construye la frase — собери предложение</h3><p>Нажимай на слова в правильном порядке, чтобы сказать: «Я изучаю испанский».</p>
-          <div class="builder" id="buildArea"><span class="muted">Твоё предложение появится здесь…</span></div>
-          <div class="options" id="wordOptions" style="display:flex;flex-wrap:wrap">
-            <button class="chip" data-word="español">español</button><button class="chip" data-word="Yo">Yo</button><button class="chip" data-word="estudio">estudio</button>
-          </div>
-          <div class="built" id="buildFeedback"></div>
-          <div class="btn-row"><button class="btn" id="checkBuild">Проверить</button><button class="btn secondary" id="resetBuild">Сбросить</button></div>
-        </div>
-        <div class="more"><h3>Закрепим: собираем предложения</h3><div class="task" data-task="or2"><h3>1. «Мы живём в Аликанте»</h3><p>Выбери правильный вариант:</p><div class="options"><button class="option" data-answer="a">Vivimos en Alicante.</button><button class="option" data-answer="b">Alicante vivimos en.</button><button class="option" data-answer="c">En vivimos Alicante.</button></div><div class="feedback"></div></div><div class="task" data-task="or3"><h3>2. «Большой дом»</h3><p>Где стоит прилагательное?</p><div class="options"><button class="option" data-answer="a">Grande una casa</button><button class="option" data-answer="b">Una casa grande</button><button class="option" data-answer="c">Una grande casa</button></div><div class="feedback"></div></div><div class="task" data-task="or4"><h3>3. «Они работают здесь»</h3><p>Выбери предложение:</p><div class="options"><button class="option" data-answer="a">Aquí ellos trabajan no.</button><button class="option" data-answer="b">Trabajan ellos aquí no.</button><button class="option" data-answer="c">Ellos trabajan aquí.</button></div><div class="feedback"></div></div><div class="task" data-task="or5"><h3>4. Артикль</h3><p>Выбери правильный артикль к слову libro («книга»). Это слово мужского рода.</p><div class="options"><button class="option" data-answer="a">la libro</button><button class="option" data-answer="b">el libro</button><button class="option" data-answer="c">una libro</button></div><div class="feedback"></div></div><div class="task" data-task="or6" data-fill="ella habla inglés" data-expl="Ella habla inglés: кто → действие → что."><h3>5. Расставь слова</h3><p>«Она говорит по-английски». Слова даны: <b>habla · inglés · ella</b>. Расставь их в правильном порядке.</p><input class="text-answer" placeholder="Escribe aquí…"><div class="btn-row"><button class="btn fillcheck">Проверить</button></div><div class="feedback"></div></div><div class="task" data-task="or7" data-fill="nosotros estudiamos español|nosotras estudiamos español" data-expl="Nosotros estudiamos español."><h3>6. Расставь слова</h3><p>«Мы изучаем испанский». Слова даны: <b>español · estudiamos · nosotros</b>. Расставь их в правильном порядке.</p><input class="text-answer" placeholder="Escribe aquí…"><div class="btn-row"><button class="btn fillcheck">Проверить</button></div><div class="feedback"></div></div></div><div class="footer-nav"><button class="btn secondary" data-prev="pronouns">← Назад</button><button class="btn" data-next="negation">Далее →</button></div>
-      </section>
+  <!-- Чтобы добавить новый урок: скопируй один блок <a class="lesson">…</a>,
+       поменяй номер, название и ссылку (href), загрузи файл урока на GitHub рядом с index.html. -->
+  <a class="lesson" href="leccion1.html">
+    <div class="num">1</div>
+    <div class="info"><b>¡Hola! Первые шаги</b><span>Местоимения, порядок слов, отрицание, вопросы</span><div class="bar"><i id="p1"></i></div></div>
+    <span class="badge" id="b1">Начать</span>
+  </a>
 
-      <section class="section" id="negation">
-        <div class="section-kicker">04 · La negación</div>
-        <h2>Как сказать «не»?</h2>
-        <p class="lead">Здесь хорошая новость: отрицание в испанском устроено просто.</p>
-        <div class="callout"><strong>Правило:</strong> поставь <b>NO</b> непосредственно перед глаголом.</div>
-        <div class="example"><b>Hablo español.</b><span class="translation">Я говорю по-испански.</span></div>
-        <div class="example"><b>No hablo español.</b><span class="translation">Я не говорю по-испански.</span></div>
-        <div class="example"><b>Ella vive aquí.</b><span class="translation">Она живёт здесь.</span></div>
-        <div class="example"><b>Ella no vive aquí.</b><span class="translation">Она не живёт здесь.</span></div>
-        <p>Если местоимение присутствует, схема такая: <span class="pill">Yo + no + hablo</span>. Если местоимение опущено: <span class="pill">No + hablo</span>.</p>
-        
-<h3>«No» — это и «нет», и «не»</h3>
-<p>Когда отвечаешь на вопрос, часто говорят два «no»: первое означает «нет», второе — отрицание перед глаголом.</p><div class="example"><b>¿Hablas inglés? — No, no hablo inglés.</b><span class="translation">Ты говоришь по-английски? — Нет, не говорю.</span></div><div class="example"><b>No, gracias.</b><span class="translation">Нет, спасибо.</span></div>
-<h3>Двойное отрицание — как в русском</h3>
-<p>В русском мы говорим «я ничего не понимаю». В испанском так же: если после глагола стоит nada, nadie или nunca, перед глаголом остаётся <b>no</b>.</p>
-<table class="table"><thead><tr><th>Слово</th><th>Значение</th><th>Пример</th></tr></thead><tbody>
-<tr><td><b>nada</b></td><td>ничего</td><td><i>No entiendo nada.</i> — Я ничего не понимаю.</td></tr>
-<tr><td><b>nadie</b></td><td>никто / никого</td><td><i>No hablo con nadie.</i> — Я ни с кем не говорю.</td></tr>
-<tr><td><b>nunca</b></td><td>никогда</td><td><i>No trabajo nunca aquí.</i> — Я никогда здесь не работаю.</td></tr>
-<tr><td><b>tampoco</b></td><td>тоже нет</td><td><i>Yo tampoco.</i> — Я тоже нет.</td></tr></tbody></table>
-<div class="callout"><strong>Запомни:</strong> «No» всегда стоит вплотную к глаголу, между ними ничего нет: <i>No entiendo</i>, <i>No hablo</i>.</div><a class="video" href="https://www.youtube.com/results?search_query=%D0%BE%D1%82%D1%80%D0%B8%D1%86%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B2%20%D0%B8%D1%81%D0%BF%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%BC%20%D1%8F%D0%B7%D1%8B%D0%BA%D0%B5%20no%20nada%20nunca%20%D1%83%D1%80%D0%BE%D0%BA" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Видео: отрицание в испанском языке</b><small>Откроется YouTube с подборкой уроков на русском</small></span></a><div class="task" data-task="neg">
-          <h3>Elige la frase correcta</h3><p>Как сказать «Я не понимаю»?</p>
-          <div class="options"><button class="option" data-answer="a">Yo entiendo no.</button><button class="option" data-answer="b">No entiendo.</button><button class="option" data-answer="c">Entiendo no yo.</button></div><div class="feedback"></div>
-        </div>
-        <div class="more"><h3>Закрепим: говорим «не»</h3><div class="task" data-task="ng2"><h3>1. «Я ничего не понимаю»</h3><p>Выбери вариант:</p><div class="options"><button class="option" data-answer="a">No entiendo nada.</button><button class="option" data-answer="b">Entiendo nada.</button><button class="option" data-answer="c">Nada no entiendo.</button></div><div class="feedback"></div></div><div class="task" data-task="ng3"><h3>2. «Нет, я не живу здесь»</h3><p>Как ответить?</p><div class="options"><button class="option" data-answer="a">No vivo no aquí.</button><button class="option" data-answer="b">Sí, no vivo aquí.</button><button class="option" data-answer="c">No, no vivo aquí.</button></div><div class="feedback"></div></div><div class="task" data-task="ng4"><h3>3. «Мы не работаем»</h3><p>Выбери перевод:</p><div class="options"><button class="option" data-answer="a">Nosotros trabajamos no.</button><button class="option" data-answer="b">Nosotros no trabajamos.</button><button class="option" data-answer="c">No nosotros trabajamos.</button></div><div class="feedback"></div></div><div class="task" data-task="ng5"><h3>4. Что означает «nunca»?</h3><p>Выбери значение:</p><div class="options"><button class="option" data-answer="a">Всегда</button><button class="option" data-answer="b">Никогда</button><button class="option" data-answer="c">Иногда</button></div><div class="feedback"></div></div><div class="task" data-task="ng6" data-fill="no hablo inglés|yo no hablo inglés" data-expl="No hablo inglés: no стоит перед глаголом."><h3>5. Расставь слова</h3><p>«Я не говорю по-английски». Слова даны: <b>hablo · inglés · no</b>. Расставь их в правильном порядке.</p><input class="text-answer" placeholder="Escribe aquí…"><div class="btn-row"><button class="btn fillcheck">Проверить</button></div><div class="feedback"></div></div><div class="task" data-task="ng7" data-fill="ella no vive aquí" data-expl="Ella no vive aquí."><h3>6. Расставь слова</h3><p>«Она не живёт здесь». Слова даны: <b>vive · aquí · ella · no</b>. Расставь их в правильном порядке.</p><input class="text-answer" placeholder="Escribe aquí…"><div class="btn-row"><button class="btn fillcheck">Проверить</button></div><div class="feedback"></div></div></div><div class="footer-nav"><button class="btn secondary" data-prev="order">← Назад</button><button class="btn" data-next="questions">Далее →</button></div>
-      </section>
-
-      <section class="section" id="questions">
-        <div class="section-kicker">05 · Preguntas</div>
-        <h2>Как задавать вопросы?</h2>
-        <p class="lead">В испанском вопрос обычно строится почти так же, как обычное предложение. В письменной речи вопрос обрамляется двумя знаками: ¿ al principio и ? al final.</p>
-        <div class="example"><b>¿Hablas español?</b><span class="translation">Ты говоришь по-испански?</span></div>
-        <div class="example"><b>¿Vives en Alicante?</b><span class="translation">Ты живёшь в Аликанте?</span></div>
-        <div class="callout">В коротких вопросах часто достаточно интонации и вопросительных знаков. Не нужно автоматически переставлять слова как в английском.</div>
-        <h3>Пять полезных вопросительных слов</h3>
-        <table class="table"><tbody>
-          <tr><td><b>¿Qué?</b></td><td>Что? / Какой?</td><td><i>¿Qué estudias?</i> — Что ты изучаешь?</td></tr>
-          <tr><td><b>¿Dónde?</b></td><td>Где? / Куда?</td><td><i>¿Dónde vives?</i> — Где ты живёшь?</td></tr>
-          <tr><td><b>¿Cómo?</b></td><td>Как?</td><td><i>¿Cómo vives?</i> — Как ты живёшь?</td></tr>
-          <tr><td><b>¿Cuándo?</b></td><td>Когда?</td><td><i>¿Cuándo trabajas?</i> — Когда ты работаешь?</td></tr>
-          <tr><td><b>¿Por qué?</b></td><td>Почему?</td><td><i>¿Por qué estudias español?</i> — Почему ты учишь испанский?</td></tr>
-        </tbody></table>
-        <p class="tip">Обрати внимание: в вопросах эти слова пишутся с ударением. Не путай <b>qué</b> (что?) и <b>que</b> (что/который в связующей конструкции).</p>
-        
-<h3>Вопрос с подлежащим</h3>
-<p>Если в вопросе есть подлежащее, его часто ставят после глагола. Оба варианта правильные.</p><div class="example"><b>¿Ana vive aquí? / ¿Vive Ana aquí?</b><span class="translation">Ана живёт здесь?</span></div>
-<h3>Ещё два вопросительных слова</h3>
-<table class="table"><tbody>
-<tr><td><b>¿Quién?</b></td><td>Кто?</td><td><i>¿Quién habla español?</i> — Кто говорит по-испански?</td></tr>
-<tr><td><b>¿Cuánto?</b></td><td>Сколько?</td><td><i>¿Cuánto estudias?</i> — Сколько ты занимаешься?</td></tr>
-</tbody></table>
-<h3>Короткие ответы</h3><div class="example"><b>¿Vives aquí? — Sí, vivo aquí.</b><span class="translation">Ты живёшь здесь? — Да, живу.</span></div><div class="example"><b>¿Hablas inglés? — No, no hablo inglés.</b><span class="translation">Ты говоришь по-английски? — Нет, не говорю.</span></div><div class="example"><b>¿Cómo te llamas? — Me llamo Ana.</b><span class="translation">Как тебя зовут? — Меня зовут Ана.</span></div><div class="callout"><strong>Готовая фраза:</strong> <i>me llamo</i> («меня зовут») и <i>¿Cómo te llamas?</i> пока просто запомни целиком, как «привет». Почему глагол стоит именно так, мы разберём в одном из следующих уроков.</div>
-<div class="callout"><strong>Знак ¿</strong> ставится там, где начинается вопрос, даже в середине предложения: <i>Ana, ¿dónde vives?</i> Вопросительные слова всегда пишутся с ударением.</div><a class="video" href="https://www.youtube.com/results?search_query=%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%20%D0%B2%20%D0%B8%D1%81%D0%BF%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%BC%20qu%C3%A9%20d%C3%B3nde%20c%C3%B3mo%20%D1%83%D1%80%D0%BE%D0%BA" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Видео: вопросы в испанском языке</b><small>Откроется YouTube с подборкой уроков на русском</small></span></a><div class="task" data-task="question">
-          <h3>Comprueba — выбери значение</h3><p>Что означает «¿Dónde vives?»</p>
-          <div class="options"><button class="option" data-answer="a">Как тебя зовут?</button><button class="option" data-answer="b">Где ты живёшь?</button><button class="option" data-answer="c">Что ты делаешь?</button></div><div class="feedback"></div>
-        </div>
-        <div class="more"><h3>Закрепим: задаём вопросы</h3><div class="task" data-task="qs2"><h3>1. «Кто говорит по-испански?»</h3><p>Выбери вопрос:</p><div class="options"><button class="option" data-answer="a">¿Cuándo habla español?</button><button class="option" data-answer="b">¿Dónde habla español?</button><button class="option" data-answer="c">¿Quién habla español?</button></div><div class="feedback"></div></div><div class="task" data-task="qs3"><h3>2. «Как тебя зовут?»</h3><p>Выбери вопрос:</p><div class="options"><button class="option" data-answer="a">¿Cómo te llamas?</button><button class="option" data-answer="b">¿Qué te llamas?</button><button class="option" data-answer="c">¿Dónde te llamas?</button></div><div class="feedback"></div></div><div class="task" data-task="qs4"><h3>3. «Где ты работаешь?»</h3><p>Выбери вопрос:</p><div class="options"><button class="option" data-answer="a">¿Cuándo trabajas?</button><button class="option" data-answer="b">¿Por qué trabajas?</button><button class="option" data-answer="c">¿Dónde trabajas?</button></div><div class="feedback"></div></div><div class="task" data-task="qs5"><h3>4. Какой знак стоит в начале вопроса?</h3><p>Выбери:</p><div class="options"><button class="option" data-answer="a">?</button><button class="option" data-answer="b">¡</button><button class="option" data-answer="c">¿</button></div><div class="feedback"></div></div><div class="task" data-task="qs6" data-fill="cuándo" data-expl="Cuándo — когда."><h3>5. Впиши слово</h3><p>«Когда» по-испански (с ударением):</p><input class="text-answer" placeholder="Escribe aquí…"><div class="btn-row"><button class="btn fillcheck">Проверить</button></div><div class="feedback"></div></div><div class="task" data-task="qs7"><h3>6. Как правильно написать?</h3><p>«Где ты живёшь?»</p><div class="options"><button class="option" data-answer="a">Dónde vives?</button><button class="option" data-answer="b">¿Dónde vives?</button><button class="option" data-answer="c">¿Dónde vives¿</button></div><div class="feedback"></div></div></div><div class="footer-nav"><button class="btn secondary" data-prev="negation">← Назад</button><button class="btn" data-next="vocab">К словарю →</button></div>
-      </section>
-
-      <section class="section" id="vocab"><div class="section-kicker">06 · Vocabulario</div><h2>Слова урока</h2><p class="lead">Здесь собраны слова только из тем этого урока: местоимения, вопросы, отрицание и маленькие слова. Глаголы мы разберём в следующем уроке. Нажимай 🔊, чтобы услышать произношение.</p>
-<table class="table" id="vocabTable"><thead><tr><th>Español</th><th>Русский</th></tr></thead><tbody><tr class="grp"><td colspan="2"><span class="pill">Кто это</span></td></tr><tr><td><b>yo</b></td><td>я</td></tr><tr><td><b>tú</b></td><td>ты</td></tr><tr><td><b>él</b></td><td>он</td></tr><tr><td><b>ella</b></td><td>она</td></tr><tr><td><b>usted</b></td><td>вы (вежливо)</td></tr><tr><td><b>nosotros / nosotras</b></td><td>мы</td></tr><tr><td><b>vosotros / vosotras</b></td><td>вы (несколько человек)</td></tr><tr><td><b>ellos / ellas</b></td><td>они</td></tr><tr class="grp"><td colspan="2"><span class="pill">Вопросительные слова</span></td></tr><tr><td><b>qué</b></td><td>что</td></tr><tr><td><b>dónde</b></td><td>где, куда</td></tr><tr><td><b>cómo</b></td><td>как</td></tr><tr><td><b>cuándo</b></td><td>когда</td></tr><tr><td><b>por qué</b></td><td>почему</td></tr><tr><td><b>quién</b></td><td>кто</td></tr><tr><td><b>cuánto</b></td><td>сколько</td></tr><tr class="grp"><td colspan="2"><span class="pill">Отрицание</span></td></tr><tr><td><b>no</b></td><td>нет, не</td></tr><tr><td><b>nada</b></td><td>ничего</td></tr><tr><td><b>nadie</b></td><td>никто</td></tr><tr><td><b>nunca</b></td><td>никогда</td></tr><tr><td><b>tampoco</b></td><td>тоже нет</td></tr><tr class="grp"><td colspan="2"><span class="pill">Маленькие слова</span></td></tr><tr><td><b>sí</b></td><td>да</td></tr><tr><td><b>y</b></td><td>и</td></tr><tr><td><b>pero</b></td><td>но</td></tr><tr><td><b>también</b></td><td>тоже</td></tr><tr><td><b>en</b></td><td>в, на</td></tr><tr><td><b>aquí</b></td><td>здесь</td></tr><tr><td><b>ahora</b></td><td>сейчас</td></tr><tr class="grp"><td colspan="2"><span class="pill">Предметы, люди, языки</span></td></tr><tr><td><b>casa</b></td><td>дом</td></tr><tr><td><b>libro</b></td><td>книга</td></tr><tr><td><b>mesa</b></td><td>стол</td></tr><tr><td><b>hermano</b></td><td>брат</td></tr><tr><td><b>español</b></td><td>испанский</td></tr><tr><td><b>inglés</b></td><td>английский</td></tr><tr><td><b>grande</b></td><td>большой</td></tr><tr><td><b>interesante</b></td><td>интересный</td></tr><tr class="grp"><td colspan="2"><span class="pill">Готовые фразы (учим целиком)</span></td></tr><tr><td><b>hola</b></td><td>привет</td></tr><tr><td><b>gracias</b></td><td>спасибо</td></tr><tr><td><b>mucho gusto</b></td><td>приятно познакомиться</td></tr><tr><td><b>me llamo</b></td><td>меня зовут</td></tr><tr><td><b>no entiendo</b></td><td>я не понимаю</td></tr></tbody></table>
-<h3>Карточки для повторения</h3><p class="tip">Нажми на карточку, чтобы увидеть перевод. «Знаю» убирает слово, «Ещё раз» вернёт его в конец очереди.</p>
-<button class="fc" id="fcCard"></button><div class="btn-row"><button class="btn" id="fcKnow">Знаю ✓</button><button class="btn secondary" id="fcAgain">Ещё раз ↻</button><button class="btn secondary" id="fcRestart">Начать заново</button></div><p class="tip" id="fcCount"></p>
-<div class="footer-nav"><button class="btn secondary" data-prev="questions">← Назад</button><button class="btn" data-next="dialog">К диалогу →</button></div></section><section class="section" id="dialog"><div class="section-kicker">07 · Diálogo</div><h2>Мини-диалог</h2><p class="lead">Первое знакомство: здесь работает всё из этого урока. Глаголы в репликах пока просто готовые фразы, учить их формы не нужно. Сначала послушай и прочитай, потом нажми на реплику, чтобы увидеть перевод.</p><div class="dline"><span class="who">Pablo</span><div><b>¡Hola! ¿Cómo te llamas?</b><small class="tr hidden">Привет! Как тебя зовут?</small></div></div><div class="dline"><span class="who">Ana</span><div><b>Me llamo Ana. ¿Y tú?</b><small class="tr hidden">Меня зовут Ана. А ты?</small></div></div><div class="dline"><span class="who">Pablo</span><div><b>Me llamo Pablo. ¿Dónde vives, Ana?</b><small class="tr hidden">Меня зовут Пабло. Где ты живёшь, Ана?</small></div></div><div class="dline"><span class="who">Ana</span><div><b>Vivo en Alicante. ¿Hablas español?</b><small class="tr hidden">Я живу в Аликанте. Ты говоришь по-испански?</small></div></div><div class="dline"><span class="who">Pablo</span><div><b>Sí, hablo español, pero no hablo inglés.</b><small class="tr hidden">Да, я говорю по-испански, но не говорю по-английски.</small></div></div><div class="dline"><span class="who">Ana</span><div><b>Yo estudio inglés. ¡Mucho gusto, Pablo!</b><small class="tr hidden">Я изучаю английский. Приятно познакомиться, Пабло!</small></div></div><div class="dline"><span class="who">Pablo</span><div><b>¡Mucho gusto, Ana!</b><small class="tr hidden">Взаимно, Ана!</small></div></div>
-<div class="btn-row"><button class="btn secondary" id="trAll">Показать весь перевод</button></div>
-<div class="task" data-task="d1"><h3>Comprueba — проверь себя</h3><p>Где живёт Ана?</p><div class="options"><button class="option" data-answer="a">En Alicante</button><button class="option" data-answer="b">En España, pero no en Alicante</button><button class="option" data-answer="c">Не сказано</button></div><div class="feedback"></div></div>
-<div class="task" data-task="d2"><h3>Comprueba — проверь себя</h3><p>На каком языке Пабло не говорит?</p><div class="options"><button class="option" data-answer="a">Испанский</button><button class="option" data-answer="b">Английский</button><button class="option" data-answer="c">Не сказано</button></div><div class="feedback"></div></div>
-<div class="callout"><strong>Попробуй сама:</strong> прочитай диалог вслух за Ану, потом за Пабло, подставив свои ответы.</div>
-<div class="footer-nav"><button class="btn secondary" data-prev="vocab">← Назад</button><button class="btn" data-next="practice">К практике →</button></div></section><section class="section" id="practice">
-        <div class="section-kicker">08 · Práctica guiada</div>
-        <h2>Потренируемся</h2>
-        <p class="lead">Теперь используй правила в коротких заданиях. Не торопись: сначала попробуй ответить самостоятельно.</p>
-        <div class="task" data-task="p1">
-          <h3>1. Выбери правильный порядок слов</h3><p>«Мой брат изучает испанский».</p>
-          <div class="options"><button class="option" data-answer="a">Estudia mi español hermano.</button><button class="option" data-answer="b">Mi hermano estudia español.</button><button class="option" data-answer="c">Español mi hermano estudia.</button></div><div class="feedback"></div>
-        </div>
-        <div class="task" data-task="p2">
-          <h3>2. Сделай предложение отрицательным</h3><p>«Ella trabaja aquí» → «Она здесь не работает».</p>
-          <div class="options"><button class="option" data-answer="a">Ella trabaja no aquí.</button><button class="option" data-answer="b">Ella no trabaja aquí.</button><button class="option" data-answer="c">No ella trabaja aquí.</button></div><div class="feedback"></div>
-        </div>
-        <div class="task" data-task="p3">
-          <h3>3. Выбери вопросительное слово</h3><p>«_____ estudias español?» — «Почему ты учишь испанский?»</p>
-          <div class="options"><button class="option" data-answer="a">¿Dónde</button><button class="option" data-answer="b">¿Cuándo</button><button class="option" data-answer="c">¿Por qué</button></div><div class="feedback"></div>
-        </div>
-        <div class="task">
-          <h3>4. Составь предложение</h3><p>Составь предложение: «Я живу в Испании». Слова даны: <b>vivo · España · en · yo</b>.</p>
-          <input class="text-answer" id="translationInput" placeholder="Escribe aquí…">
-          <div class="btn-row"><button class="btn" id="checkTranslation">Проверить</button><button class="btn secondary" id="showTranslation">Показать ответ</button></div>
-          <div class="feedback" id="translationFeedback"></div>
-        </div>
-        <div class="more"><h3>Теперь всё вместе</h3><div class="task" data-task="p4"><h3>5. Выбери вопрос</h3><p>«Почему ты живёшь здесь?»</p><div class="options"><button class="option" data-answer="a">¿Por qué vives aquí?</button><button class="option" data-answer="b">¿Dónde vives por qué?</button><button class="option" data-answer="c">¿Vives por qué aquí?</button></div><div class="feedback"></div></div><div class="task" data-task="p5"><h3>6. Выбери ответ</h3><p>¿Hablas inglés? — «Нет, не говорю».</p><div class="options"><button class="option" data-answer="a">No hablo no.</button><button class="option" data-answer="b">No, no hablo.</button><button class="option" data-answer="c">Sí, no hablo no.</button></div><div class="feedback"></div></div><div class="task" data-task="p6" data-fill="mi hermano no trabaja aquí" data-expl="Mi hermano no trabaja aquí."><h3>7. Расставь слова</h3><p>«Мой брат не работает здесь». Слова даны: <b>trabaja · aquí · no · mi hermano</b>. Расставь их в правильном порядке.</p><input class="text-answer" placeholder="Escribe aquí…"><div class="btn-row"><button class="btn fillcheck">Проверить</button></div><div class="feedback"></div></div><div class="task" data-task="p7" data-fill="por qué" data-expl="Por qué — почему."><h3>8. Впиши слово</h3><p>«Почему?» по-испански (два слова):</p><input class="text-answer" placeholder="Escribe aquí…"><div class="btn-row"><button class="btn fillcheck">Проверить</button></div><div class="feedback"></div></div></div><div class="more"><h3>Слушаем и пробуем по-новому</h3><div class="task" data-task="m1" data-pairs="yo:я|tú:ты|nosotros:мы|ellos:они"><h3>1. Найди пары</h3><p>Нажми на испанское слово, потом на его перевод.</p><div class="mcols"></div><div class="feedback"></div></div><div class="task" data-task="l1"><h3>2. Слушаем</h3><p>Нажми «Послушать» и выбери, что услышала.</p><button class="btn secondary say-btn" data-say="nosotras">🔊 Послушать</button><div class="options"><button class="option" data-answer="a">Мы (девушки)</button><button class="option" data-answer="b">Они (девушки)</button><button class="option" data-answer="c">Вы (девушки)</button></div><div class="feedback"></div></div><div class="task" data-task="l2"><h3>3. Слушаем</h3><p>Какое вопросительное слово ты услышала?</p><button class="btn secondary say-btn" data-say="¿Cuándo?">🔊 Послушать</button><div class="options"><button class="option" data-answer="a">Где?</button><button class="option" data-answer="b">Когда?</button><button class="option" data-answer="c">Почему?</button></div><div class="feedback"></div></div><div class="task" data-task="l3" data-fill="cómo" data-expl="Cómo — как."><h3>4. Диктант</h3><p>Послушай и напиши слово.</p><button class="btn secondary say-btn" data-say="cómo">🔊 Послушать</button><input class="text-answer" placeholder="Escribe aquí…"><div class="btn-row"><button class="btn fillcheck">Проверить</button></div><div class="feedback"></div></div><div class="task" data-task="g1"><h3>5. Вставь пропущенное слово</h3><p>Vivo ___ Alicante. («Я живу в Аликанте».)</p><div class="options"><button class="option" data-answer="a">y</button><button class="option" data-answer="b">en</button><button class="option" data-answer="c">pero</button></div><div class="feedback"></div></div><div class="task" data-task="g2"><h3>6. Вставь пропущенное слово</h3><p>Hablo español, ___ no hablo inglés.</p><div class="options"><button class="option" data-answer="a">pero</button><button class="option" data-answer="b">también</button><button class="option" data-answer="c">aquí</button></div><div class="feedback"></div></div><div class="task" data-task="e1"><h3>7. Найди ошибку</h3><p>Какое предложение неправильное?</p><div class="options"><button class="option" data-answer="a">No hablo inglés.</button><button class="option" data-answer="b">Yo español estudio.</button><button class="option" data-answer="c">¿Dónde vives?</button></div><div class="feedback"></div></div><div class="task" data-task="e2"><h3>8. Найди ошибку</h3><p>Какое словосочетание неправильное?</p><div class="options"><button class="option" data-answer="a">Una grande casa</button><button class="option" data-answer="b">Un libro interesante</button><button class="option" data-answer="c">Una casa grande</button></div><div class="feedback"></div></div></div><div class="footer-nav"><button class="btn secondary" data-prev="dialog">← Назад</button><button class="btn" data-next="final">К итоговому тесту →</button></div>
-      </section>
-
-      <section class="section" id="final">
-        <div class="section-kicker">09 · Mini test</div>
-        <h2>Финальная проверка</h2>
-        <p class="lead">Восемь вопросов по всему уроку. Чтобы завершить урок, ответь на все вопросы. Можно пробовать ещё раз.</p>
-        <div class="task" data-task="f1"><h3>1. Как сказать «они»?</h3><div class="options"><button class="option" data-answer="a">Nosotros</button><button class="option" data-answer="b">Ellos</button><button class="option" data-answer="c">Vosotros</button></div><div class="feedback"></div></div>
-        <div class="task" data-task="f2"><h3>2. Выбери правильное предложение</h3><div class="options"><button class="option" data-answer="a">Yo estudio español.</button><button class="option" data-answer="b">Yo español estudio.</button><button class="option" data-answer="c">Estudio yo el español soy.</button></div><div class="feedback"></div></div>
-        <div class="task" data-task="f3"><h3>3. Где стоит NO?</h3><div class="options"><button class="option" data-answer="a">После глагола</button><button class="option" data-answer="b">Перед глаголом</button><button class="option" data-answer="c">В конце предложения</button></div><div class="feedback"></div></div>
-        <div class="task" data-task="f4"><h3>4. Что означает «¿Cómo?»</h3><div class="options"><button class="option" data-answer="a">Где?</button><button class="option" data-answer="b">Почему?</button><button class="option" data-answer="c">Как?</button></div><div class="feedback"></div></div>
-        <div class="task" data-task="f5"><h3>5. Как правильно написать вопрос?</h3><div class="options"><button class="option" data-answer="a">Hablas español?</button><button class="option" data-answer="b">¿Hablas español?</button><button class="option" data-answer="c">?Hablas español¿</button></div><div class="feedback"></div></div>
-        <div class="task" data-task="f6"><h3>6. Как сказать «Вы» вежливо?</h3><div class="options"><button class="option" data-answer="a">Usted</button><button class="option" data-answer="b">Tú</button><button class="option" data-answer="c">Ella</button></div><div class="feedback"></div></div><div class="task" data-task="f7"><h3>7. «Я ничего не понимаю»</h3><div class="options"><button class="option" data-answer="a">Entiendo nada.</button><button class="option" data-answer="b">Nada entiendo no.</button><button class="option" data-answer="c">No entiendo nada.</button></div><div class="feedback"></div></div><div class="task" data-task="f8"><h3>8. «Кто?» по-испански</h3><div class="options"><button class="option" data-answer="a">¿Quién?</button><button class="option" data-answer="b">¿Cuánto?</button><button class="option" data-answer="c">¿Cuándo?</button></div><div class="feedback"></div></div><div class="btn-row"><button class="btn" id="finishTest">Проверить результат</button><button class="btn secondary" id="resetTest">Сбросить тест</button></div>
-        <div class="callout hidden" id="finalResult"></div><div class="callout mist hidden" id="mistakes"></div>
-        <div class="footer-nav"><button class="btn secondary" data-prev="practice">← Назад</button><button class="btn" id="completeLesson">Завершить урок ✓</button><button class="btn secondary" data-next="home">Домашнее задание →</button></div>
-        <p class="tip" id="completeMessage"></p>
-      </section>
-    <section class="section" id="home"><div class="section-kicker">10 · Tarea</div><h2>Домашнее задание</h2><p class="lead">Напиши пять фраз о себе. Здесь нет правильных ответов: так слова из урока становятся твоими. Текст сохраняется на этом устройстве.</p><div class="task"><h3>Me llamo …</h3><p>Напиши, как тебя зовут</p><textarea class="text-answer hw" data-k="0" rows="1" placeholder="Me llamo …"></textarea></div><div class="task"><h3>Vivo en …</h3><p>Где ты живёшь</p><textarea class="text-answer hw" data-k="1" rows="1" placeholder="Vivo en …"></textarea></div><div class="task"><h3>Estudio …</h3><p>Что ты изучаешь</p><textarea class="text-answer hw" data-k="2" rows="1" placeholder="Estudio …"></textarea></div><div class="task"><h3>No hablo …</h3><p>На каком языке ты не говоришь</p><textarea class="text-answer hw" data-k="3" rows="1" placeholder="No hablo …"></textarea></div><div class="task"><h3>¿Dónde …?</h3><p>Задай вопрос со словом «где»</p><textarea class="text-answer hw" data-k="4" rows="1" placeholder="¿Dónde …?"></textarea></div>
-<div class="callout"><strong>Пример:</strong> Me llamo Ana. Vivo en Alicante. Estudio español. No hablo inglés. ¿Dónde vives?</div><div class="btn-row"><button class="btn" id="hwCopy">Скопировать мои фразы</button></div><p class="tip" id="hwMsg"></p>
-<div class="footer-nav"><button class="btn secondary" data-prev="final">← Назад</button><span></span></div></section></main>
-  </div>
+  <div class="lesson soon"><div class="num">2</div><div class="info"><b>Глаголы</b><span>Скоро</span></div><span class="badge">Скоро</span></div>
+  <div class="lesson soon"><div class="num">3</div><div class="info"><b>Урок 3</b><span>Скоро</span></div><span class="badge">Скоро</span></div>
+  <div class="lesson soon"><div class="num">4</div><div class="info"><b>Урок 4</b><span>Скоро</span></div><span class="badge">Скоро</span></div>
 </div>
 <script>
-const sections=['intro','pronouns','order','negation','questions','vocab','dialog','practice','final','home'];
-const completed=new Set(JSON.parse(localStorage.getItem('es_lesson1_done')||'[]'));
-let current='intro';
-function updateProgress(){
-  const sectionCount=sections.filter(id=>completed.has(id)).length;
-  const pct=Math.round(sectionCount/sections.length*100);
-  document.getElementById('progressText').textContent=pct+'%';
-  document.getElementById('progressBar').style.width=pct+'%';
-  document.getElementById('progressHint').textContent=sectionCount===sections.length?'¡Muy bien! Урок пройден.':'Посещено разделов: '+sectionCount+' из '+sections.length;
-  localStorage.setItem('es_lesson1_done',JSON.stringify([...completed]));
-}
-function go(id){
-  if(!sections.includes(id))return;
-  current=id;
-  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));
-  document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.go===id));
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{completed.add(current);updateProgress();go(b.dataset.next)}));
-document.querySelectorAll('[data-prev]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.prev)));
-document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>{if(current!==b.dataset.go){completed.add(current);updateProgress();}go(b.dataset.go)}));
-const keys={pronoun:['b','Правильно! Nosotros означает «мы». Nosotras — женская форма.'],neg:['b','Верно! NO ставится непосредственно перед глаголом.'],question:['b','Точно! ¿Dónde? означает «где?».'],p1:['b','Верно: сначала подлежащее, затем глагол и дополнение.'],p2:['b','Правильно: NO стоит перед глаголом trabaja.'],p3:['c','¡Exacto! Por qué означает «почему?».'],f1:['b','Ellos — они (мужчины или смешанная группа).'],f2:['a','Базовый порядок: Yo + estudio + español.'],f3:['b','NO ставится перед глаголом.'],f4:['c','Cómo означает «как?».'],f5:['b','В испанском письменный вопрос начинается с ¿.']};Object.assign(keys,{"pr2": ["c", "Usted — вежливая форма для одного человека."], "pr3": ["a", "Nosotras — женская форма «мы»."], "pr4": ["b", "В смешанной группе используется мужская форма: ellos."], "pr5": ["c", "Él с ударением — «он». El — артикль."], "or2": ["a", "Глагол сразу после подлежащего, место в конце."], "or3": ["b", "Прилагательное обычно стоит после существительного."], "or4": ["c", "Ellos + trabajan + aquí."], "or5": ["b", "Libro — мужской род, значит el libro."], "ng2": ["a", "No + глагол + nada."], "ng3": ["c", "Первое No — «нет», второе — отрицание перед глаголом."], "ng4": ["b", "No ставится прямо перед глаголом trabajamos."], "ng5": ["b", "Nunca — никогда."], "qs2": ["c", "Quién — кто."], "qs3": ["a", "¿Cómo te llamas? — дословно «как ты называешься»."], "qs4": ["c", "Dónde — где."], "qs5": ["c", "Вопрос начинается с ¿ и заканчивается ?."], "p4": ["a", "Вопросительное слово в начале."], "p5": ["b", "No, no hablo."], "f6": ["a", "Usted — вежливое «Вы»."], "f7": ["c", "No + глагол + nada."], "f8": ["a", "Quién — кто."]});
-Object.assign(keys,{"d1": ["a", "Ана говорит: Vivo en Alicante."], "d2": ["b", "Пабло: no hablo inglés."], "l1": ["b", "Услышано: Hablo español."], "l2": ["a", "Услышано: ¿Dónde vives?"], "g1": ["b", "С tú используется форма vives."], "g2": ["c", "С nosotros — trabajamos."], "e1": ["b", "Правильно: Yo estudio español."], "e2": ["a", "Правильно: una casa grande — прилагательное после существительного."]});
-Object.assign(keys,{"g1": ["b", "En — «в, на»."], "g2": ["a", "Pero — «но»."], "qs7": ["b", "Вопрос открывается знаком ¿ и закрывается знаком ?."], "l1": ["a", "Услышано: nosotras."], "l2": ["b", "Услышано: ¿Cuándo?"]});
-document.querySelectorAll('.task[data-task]').forEach(task=>{
-  const id=task.dataset.task, opts=task.querySelectorAll('.option'), fb=task.querySelector('.feedback');
-  opts.forEach(o=>o.addEventListener('click',()=>{
-    opts.forEach(x=>x.classList.remove('selected','correct','wrong'));
-    o.classList.add('selected');
-    if(o.dataset.answer===keys[id][0]){o.classList.add('correct');fb.textContent=keys[id][1];fb.className='feedback good';}
-    else{ o.classList.add('wrong');fb.textContent='Не совсем. Попробуй ещё раз и вспомни правило.';fb.className='feedback bad';}
-    if(o.dataset.answer===keys[id][0]){completed.add(id);updateProgress();}
-  }));
-});
-let built=[];
-const buildArea=document.getElementById('buildArea');
-function renderBuild(){
-  buildArea.innerHTML='';
-  if(!built.length){buildArea.innerHTML='<span class="muted">Твоё предложение появится здесь…</span>';return;}
-  built.forEach((w,i)=>{const s=document.createElement('span');s.className='pill';s.textContent=w;buildArea.appendChild(s);});
-}
-document.querySelectorAll('#wordOptions .chip').forEach(b=>b.addEventListener('click',()=>{
-  if(b.disabled)return;built.push(b.dataset.word);b.disabled=true;renderBuild();
-}));
-document.getElementById('checkBuild').addEventListener('click',()=>{
-  const fb=document.getElementById('buildFeedback');
-  if(built.join(' ')==='Yo estudio español'){fb.textContent='¡Perfecto! Yo estudio español.';fb.style.color='#35734a';completed.add('builder');updateProgress();}
-  else{fb.textContent='Пока не получилось. Подсказка: кто? → действие → что?';fb.style.color='#a33d36';}
-});
-document.getElementById('resetBuild').addEventListener('click',()=>{built=[];document.querySelectorAll('#wordOptions .chip').forEach(b=>b.disabled=false);renderBuild();document.getElementById('buildFeedback').textContent='';});
-document.getElementById('checkTranslation').addEventListener('click',()=>{
- const v=document.getElementById('translationInput').value.trim().toLowerCase().replace(/[.!?]/g,'').replace(/\s+/g,' ');
- const fb=document.getElementById('translationFeedback');
- if(['vivo en españa','yo vivo en españa'].includes(v)){fb.textContent='¡Muy bien! Оба варианта правильные.';fb.className='feedback good';completed.add('translation');updateProgress();}
- else{fb.textContent='Почти. Слова уже даны. Порядок: кто → действие → где. Местоимение можно опустить.';fb.className='feedback bad';}
-});
-document.getElementById('showTranslation').addEventListener('click',()=>{document.getElementById('translationFeedback').textContent='Vivo en España. Также правильно: Yo vivo en España.';document.getElementById('translationFeedback').className='feedback';});
-document.getElementById('finishTest').addEventListener('click',()=>{
- const ids=[...document.querySelectorAll('#final .task[data-task]')].map(t=>t.dataset.task);let right=0,total=ids.length;
- ids.forEach(id=>{const task=document.querySelector('[data-task="'+id+'"]');const chosen=task.querySelector('.option.selected');if(chosen&&chosen.dataset.answer===keys[id][0])right++;});
- const box=document.getElementById('finalResult');box.classList.remove('hidden');
- box.innerHTML='<strong>Твой результат: '+right+' из '+total+'.</strong><br>'+(right===total?'¡Excelente! Отличная работа!':right>=3?'Хороший результат. Повтори ошибки и попробуй ещё раз.':'Ничего страшного — вернись к теории и пройди тест ещё раз.');
- completed.add('test');updateProgress();
-});
-document.getElementById('resetTest').addEventListener('click',()=>{
- document.querySelectorAll('#final .option').forEach(o=>o.classList.remove('selected','correct','wrong'));document.querySelectorAll('#final .task[data-task]').forEach(t=>completed.delete(t.dataset.task));updateProgress();
- document.querySelectorAll('#final .feedback').forEach(f=>{f.textContent='';f.className='feedback';});
- document.getElementById('finalResult').classList.add('hidden');
-});
-document.getElementById('completeLesson').addEventListener('click',()=>{
- const msg=document.getElementById('completeMessage');
- const done=[...document.querySelectorAll('.task[data-task]')].every(t=>completed.has(t.dataset.task));
- if(done){sections.forEach(s=>completed.add(s));updateProgress();msg.textContent='¡Enhorabuena! Урок завершён. '+LOVE_NOTE;msg.style.color='#35734a';}
- else{msg.textContent='Сначала ответь на упражнения и итоговый тест. Не обязательно делать всё идеально с первой попытки.';msg.style.color='#a33d36';}
-});
-
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!.,]/g,'').replace(/\s+/g,' ').trim();
-document.querySelectorAll('.task[data-fill]').forEach(task=>{
- const inp=task.querySelector('input'),fb=task.querySelector('.feedback');
- const check=()=>{const ok=task.dataset.fill.split('|').map(norm).includes(norm(inp.value));
-  if(ok){wrong.delete(task.dataset.task);saveWrong();fb.textContent='¡Correcto! '+task.dataset.expl;fb.className='feedback good';completed.add(task.dataset.task);updateProgress();}
-  else{wrong.add(task.dataset.task);saveWrong();fb.textContent='Пока не то. Проверь порядок слов и форму глагола.';fb.className='feedback bad';}};
- task.querySelector('.fillcheck').addEventListener('click',check);
- inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
-});
-
-const LOVE_NOTE='Я горжусь тем, как ты учишься. Te quiero. 💚'; // ← замени на своё сообщение
-const wrong=new Set(JSON.parse(localStorage.getItem('es_wrong')||'[]'));
-function saveWrong(){localStorage.setItem('es_wrong',JSON.stringify([...wrong]));renderMistakes();}
-function renderMistakes(){const box=document.getElementById('mistakes');const ids=[...wrong].filter(id=>document.querySelector('[data-task="'+id+'"]'));
- if(!ids.length){box.classList.add('hidden');return;}box.classList.remove('hidden');box.innerHTML='<strong>Работа над ошибками ('+ids.length+')</strong><br>Вернись к этим заданиям:<br>';
- ids.forEach(id=>{const t=document.querySelector('[data-task="'+id+'"]');const b=document.createElement('button');b.className='btn secondary';b.textContent=t.querySelector('h3').textContent.slice(0,34);b.onclick=()=>{go(t.closest('.section').id);setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'center'}),150);};box.appendChild(b);});}
-document.addEventListener('click',e=>{const o=e.target.closest('.option');if(!o)return;const t=o.closest('.task[data-task]');if(!t)return;
- if(o.classList.contains('wrong'))wrong.add(t.dataset.task);else if(o.classList.contains('correct'))wrong.delete(t.dataset.task);saveWrong();});
-// speech
-function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#244d3b;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;max-width:90%';document.body.appendChild(t);}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3500);}
-let esVoice=null;function pickVoice(){const vs=speechSynthesis.getVoices();esVoice=vs.find(v=>v.lang==='es-ES')||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('es'))||null;}
-if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
-function say(t){if(!('speechSynthesis' in window)){toast('Озвучка не поддерживается в этом браузере. Открой страницу в Safari или Chrome.');return;}
- try{speechSynthesis.cancel();speechSynthesis.resume();}catch(e){}
- const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.85;if(esVoice)u.voice=esVoice;
- u.onerror=()=>toast('Не получилось озвучить. Проверь, что звук включён и не стоит беззвучный режим.');
- setTimeout(()=>speechSynthesis.speak(u),60);}
-function addSpeak(el,text){const b=document.createElement('button');b.className='speak';b.type='button';b.textContent='🔊';b.setAttribute('aria-label','Озвучить');b.onclick=ev=>{ev.stopPropagation();say(text);};el.appendChild(b);}
-document.querySelectorAll('.example b,.dline b,#vocabTable td:first-child b,#pronouns .table td:first-child b,#questions .table td:first-child b').forEach(b=>addSpeak(b,b.textContent.replace(/[()]/g,'')));
-document.querySelectorAll('.say-btn').forEach(b=>b.onclick=()=>say(b.dataset.say));
-// dialog
-document.querySelectorAll('.dline').forEach(l=>l.onclick=()=>l.querySelector('.tr').classList.toggle('hidden'));
-document.getElementById('trAll').onclick=()=>document.querySelectorAll('.dline .tr').forEach(x=>x.classList.remove('hidden'));
-// flashcards
-const deck=[...document.querySelectorAll('#vocabTable tbody tr:not(.grp)')].map(r=>[r.cells[0].textContent.replace('🔊','').trim(),r.cells[1].textContent.trim()]);
-let q=[],flip=false;const fc=document.getElementById('fcCard');
-function fcStart(){q=deck.map((d,i)=>i).sort(()=>Math.random()-.5);flip=false;fcShow();}
-function fcShow(){document.getElementById('fcCount').textContent=q.length?'Осталось слов: '+q.length:'';if(!q.length){fc.innerHTML='¡Muy bien!<small>Все слова повторены</small>';completed.add('cards');updateProgress();return;}
- const d=deck[q[0]];fc.innerHTML=flip?d[1]+'<small>перевод</small>':d[0]+'<small>нажми, чтобы увидеть перевод</small>';}
-fc.onclick=()=>{if(!q.length)return;flip=!flip;fcShow();if(flip===false)return;};
-document.getElementById('fcKnow').onclick=()=>{q.shift();flip=false;fcShow();};
-document.getElementById('fcAgain').onclick=()=>{if(q.length)q.push(q.shift());flip=false;fcShow();};
-document.getElementById('fcRestart').onclick=fcStart;fcStart();
-// match
-document.querySelectorAll('.task[data-pairs]').forEach(t=>{const pairs=t.dataset.pairs.split('|').map(x=>x.split(':'));const cols=t.querySelector('.mcols'),fb=t.querySelector('.feedback');
- const mk=(arr,side)=>arr.sort(()=>Math.random()-.5).map(([a,b])=>{const x=document.createElement('button');x.className='option';x.textContent=side?b:a;x.dataset.k=a;x.dataset.s=side;return x;});
- const L=document.createElement('div'),R=document.createElement('div');L.className=R.className='options';mk([...pairs],0).forEach(x=>L.appendChild(x));mk([...pairs],1).forEach(x=>R.appendChild(x));cols.append(L,R);let sel=null,done=0;
- t.querySelectorAll('.option').forEach(o=>o.onclick=()=>{if(o.disabled)return;if(o.dataset.s==='0'){t.querySelectorAll('.option[data-s="0"]').forEach(x=>x.classList.remove('sel'));sel=o;o.classList.add('sel');return;}
-  if(!sel){fb.textContent='Сначала выбери испанское слово слева.';fb.className='feedback bad';return;}
-  if(sel.dataset.k===o.dataset.k){[sel,o].forEach(x=>{x.classList.remove('sel');x.classList.add('correct');x.disabled=true;});sel=null;fb.textContent='';fb.className='feedback';if(++done===pairs.length){fb.textContent='¡Perfecto! Все пары найдены.';fb.className='feedback good';completed.add(t.dataset.task);updateProgress();}}
-  else{wrong.add(t.dataset.task);saveWrong();fb.textContent='Не пара. Попробуй ещё.';fb.className='feedback bad';}});});
-// homework
-const hws=[...document.querySelectorAll('.hw')];const saved=JSON.parse(localStorage.getItem('es_hw')||'{}');
-hws.forEach(h=>{h.value=saved[h.dataset.k]||'';h.oninput=()=>{saved[h.dataset.k]=h.value;localStorage.setItem('es_hw',JSON.stringify(saved));};});
-document.getElementById('hwCopy').onclick=()=>{const txt=hws.map(h=>h.value.trim()).filter(Boolean).join('\n');const m=document.getElementById('hwMsg');
- (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>m.textContent='Скопировано! Можно отправить мне 💚',()=>m.textContent='Не получилось скопировать: выдели текст вручную.');};
-// greeting and streak
-(function(){const g=document.getElementById('greet');const today=new Date().toLocaleDateString('sv');let st=JSON.parse(localStorage.getItem('es_streak')||'{}');
- if(st.last!==today){const y=new Date(Date.now()-864e5).toLocaleDateString('sv');st={last:today,n:st.last===y?(st.n||0)+1:1};localStorage.setItem('es_streak',JSON.stringify(st));}
- function draw(){const n=localStorage.getItem('es_name');g.textContent='';
-  if(n){g.append('¡Hola, '+n+'! 🔥 Дней подряд: '+st.n+' ');const b=document.createElement('button');b.textContent='изменить имя';b.onclick=()=>{localStorage.removeItem('es_name');draw();};g.appendChild(b);}
-  else{const i=document.createElement('input');i.placeholder='Твоё имя';const b=document.createElement('button');b.textContent='Сохранить';b.onclick=()=>{if(i.value.trim()){localStorage.setItem('es_name',i.value.trim());draw();}};g.append(i,b);}}
- draw();})();
-renderMistakes();
-updateProgress();
+// Показывает имя и прогресс урока 1 (они хранятся в браузере этого же сайта)
+try{
+  const name=localStorage.getItem('es_name');
+  if(name)document.getElementById('greet').textContent='¡Hola, '+name+'!';
+  const sections=['intro','pronouns','order','negation','questions','vocab','dialog','practice','final','home'];
+  const done=new Set(JSON.parse(localStorage.getItem('es_lesson1_done')||'[]'));
+  const pct=Math.round(sections.filter(s=>done.has(s)).length/sections.length*100);
+  document.getElementById('p1').style.width=pct+'%';
+  document.getElementById('b1').textContent=pct===0?'Начать':pct>=100?'Пройден ✓':pct+'%';
+}catch(e){}
 </script>
 </body>
 </html>
