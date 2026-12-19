@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,ui-sans
 .muted{color:var(--muted)}
 .hero{background:var(--green);color:#fff;border-radius:24px;padding:34px 36px;box-shadow:var(--shadow)}
 .hero h1{font-size:clamp(32px,6vw,50px);line-height:1.06;letter-spacing:-.05em;margin:0 0 12px}
-.hero p{color:#dce7df;max-width:560px;margin:0}
+.hero p{color:#dce7df;max-width:580px;margin:0}
 .hero .greet{margin-top:14px;font-size:14px;color:#c9d9ce}
 h2{font-size:22px;letter-spacing:-.03em;margin:34px 0 14px}
 .lesson{display:flex;align-items:center;gap:16px;padding:18px 20px;margin:12px 0;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);color:var(--ink);text-decoration:none}
@@ -31,6 +31,7 @@ a.lesson:hover{border-color:#9bb6a2}
 .lesson.soon{opacity:.6}
 .lesson.soon .num{background:#f0f3f0;color:var(--muted)}
 .lesson.soon .badge{background:#f0f3f0;color:var(--muted)}
+.sign{text-align:center;margin-top:34px;font-size:14px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -39,8 +40,8 @@ a.lesson:hover{border-color:#9bb6a2}
 
   <section class="hero">
     <h1>¡Vamos a aprender español!</h1>
-    <p>Небольшой курс с нуля: короткая теория, примеры, задания, карточки и озвучка. Выбери урок и продолжай с того места, где остановилась.</p>
-    <div class="greet" id="greet"></div>
+    <p>Катя, это небольшой курс с нуля, который я собрал для тебя: короткая теория, примеры, задания, карточки и озвучка. Выбирай урок и продолжай с того места, где остановилась. Спешить некуда.</p>
+    <div class="greet" id="greet">¡Hola, Катя! Рад тебя видеть 🙂</div>
   </section>
 
   <h2>Уроки</h2>
@@ -53,15 +54,15 @@ a.lesson:hover{border-color:#9bb6a2}
     <span class="badge" id="b1">Начать</span>
   </a>
 
-  <div class="lesson soon"><div class="num">2</div><div class="info"><b>Глаголы</b><span>Скоро</span></div><span class="badge">Скоро</span></div>
+  <div class="lesson soon"><div class="num">2</div><div class="info"><b>Глаголы</b><span>Скоро, уже готовлю</span></div><span class="badge">Скоро</span></div>
   <div class="lesson soon"><div class="num">3</div><div class="info"><b>Урок 3</b><span>Скоро</span></div><span class="badge">Скоро</span></div>
   <div class="lesson soon"><div class="num">4</div><div class="info"><b>Урок 4</b><span>Скоро</span></div><span class="badge">Скоро</span></div>
+
+  <p class="sign">Не торопись, у тебя всё получается. — Артём</p>
 </div>
 <script>
-// Показывает имя и прогресс урока 1 (они хранятся в браузере этого же сайта)
+// Показывает прогресс урока 1 (он хранится в браузере этого же сайта)
 try{
-  const name=localStorage.getItem('es_name');
-  if(name)document.getElementById('greet').textContent='¡Hola, '+name+'!';
   const sections=['intro','pronouns','order','negation','questions','vocab','dialog','practice','final','home'];
   const done=new Set(JSON.parse(localStorage.getItem('es_lesson1_done')||'[]'));
   const pct=Math.round(sections.filter(s=>done.has(s)).length/sections.length*100);
