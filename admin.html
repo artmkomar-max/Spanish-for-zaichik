@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Панель администратора</title>
+<style>
+:root{color-scheme:light}body{margin:0;background:#f7f8f6;color:#202722;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:980px;margin:auto;padding:24px 18px 60px}h1{margin:0 0 4px}.m{color:#6d7770}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e4e9e4;border-radius:12px;overflow:hidden;margin:14px 0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #eef1ee;vertical-align:top;font-size:14px}th{background:#eaf2ed}
+button{background:#244d3b;color:#fff;border:0;border-radius:10px;padding:9px 14px;font:600 14px system-ui;cursor:pointer}button.s{background:#eef2ee;color:#202722}
+.bar{height:6px;background:#edf0ed;border-radius:9px;overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:#6f9a7e}
+.ok{color:#2f7a4a}.no{color:#b3382c}.card{background:#fff;border:1px solid #e4e9e4;border-radius:12px;padding:14px 16px;margin:12px 0}
+</style></head><body><div class="w">
+<h1>Панель администратора</h1><div class="m" id="who">Загрузка…</div>
+<div id="app"></div></div>
+<script src="firebase-config.js"></script>
+<script>
+var LESSONS={leccion1:{title:'Урок 1',doneKey:'es_lesson1_done',sections:['intro','pronouns','order','negation','questions','vocab','dialog','practice','final','home']}};
+var B='https://www.gstatic.com/firebasejs/10.14.1/',cfg=window.FIREBASE_CONFIG||{};
+var app=document.getElementById('app'),who=document.getElementById('who'),db,auth;
+function el(t,txt,cls){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;}
+function load(s){return new Promise(function(r,j){var x=document.createElement('script');x.src=s;x.onload=r;x.onerror=j;document.head.appendChild(x);});}
+function pj(s,d){try{return s?JSON.parse(s):d;}catch(e){return d;}}
+function fmt(t){return t?new Date(t).toLocaleString('ru'):'—';}
+if(!cfg.apiKey){who.textContent='Сначала заполни firebase-config.js.';}else{
+ load(B+'firebase-app-compat.js').then(function(){return Promise.all([load(B+'firebase-auth-compat.js'),load(B+'firebase-firestore-compat.js')]);}).then(function(){
+  firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();
+  auth.onAuthStateChanged(function(u){app.textContent='';
+   if(!u){who.textContent='Войди через Google с почтой администратора.';var b=el('button','Войти через Google');b.onclick=function(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());};app.appendChild(b);return;}
+   if(!window.ADMIN_EMAIL||u.email!==window.ADMIN_EMAIL){who.textContent='У этого аккаунта ('+u.email+') нет доступа.';var o=el('button','Выйти','s');o.onclick=function(){auth.signOut();};app.appendChild(o);return;}
+   who.textContent='Администратор: '+u.email;list();});
+ }).catch(function(){who.textContent='Не удалось загрузить Firebase.';});}
+async function list(){app.textContent='Загрузка…';
+ var us=await db.collection('users').get(),rows=[];
+ for(var d of us.docs){var ls=await db.collection('users').doc(d.id).collection('lessons').get(),m={};ls.forEach(function(x){m[x.id]=x.data();});rows.push({id:d.id,p:d.data(),l:m});}
+ rows.sort(function(a,b){return (b.p.lastSeen||0)-(a.p.lastSeen||0);});
+ app.textContent='';app.appendChild(el('p','Пользователей: '+rows.length,'m'));
+ var t=el('table'),h=el('tr');['Имя','Почта','Последний вход'].concat(Object.keys(LESSONS).map(function(k){return LESSONS[k].title;})).concat(['']).forEach(function(x){h.appendChild(el('th',x));});t.appendChild(h);
+ rows.forEach(function(r){var tr=el('tr');tr.appendChild(el('td',r.p.name||'—'));tr.appendChild(el('td',r.p.email||'—'));tr.appendChild(el('td',fmt(r.p.lastSeen)));
+  Object.keys(LESSONS).forEach(function(k){var c=el('td'),L=LESSONS[k],v=(r.l[k]||{}).values||{},done=pj(v[L.doneKey],[]),n=L.sections.filter(function(s){return done.indexOf(s)>-1;}).length,pct=Math.round(n/L.sections.length*100);
+   c.appendChild(el('div',pct+'%'));var bar=el('div','','bar'),i=el('i');i.style.width=pct+'%';bar.appendChild(i);c.appendChild(bar);tr.appendChild(c);});
+  var go=el('td'),b=el('button','Открыть','s');b.onclick=function(){detail(r);};go.appendChild(b);tr.appendChild(go);t.appendChild(tr);});
+ app.appendChild(t);}
+function detail(r){app.textContent='';var back=el('button','← К списку','s');back.onclick=list;app.appendChild(back);
+ app.appendChild(el('h2',(r.p.name||'Без имени')+' · '+(r.p.email||'')));
+ if(r.p.streak)app.appendChild(el('p','Серия дней: '+r.p.streak.n+' (последний день '+r.p.streak.last+')','m'));
+ Object.keys(LESSONS).forEach(function(k){var L=LESSONS[k],v=(r.l[k]||{}).values||{};var c=el('div','','card');c.appendChild(el('h3',L.title));
+  var log=pj(v.es_log,[]),first={},tries={};log.forEach(function(x){tries[x.id]=(tries[x.id]||0)+1;if(!(x.id in first))first[x.id]=x.ok;});
+  var ids=Object.keys(first),good=ids.filter(function(i){return first[i];}).length;
+  c.appendChild(el('p','Заданий выполнено: '+ids.length+'. С первой попытки верно: '+good+(ids.length?' ('+Math.round(good/ids.length*100)+'%)':'')+'.'));
+  var wr=pj(v.es_wrong,[]);c.appendChild(el('p','Сейчас с ошибкой: '+(wr.length?wr.join(', '):'нет')));
+  var hw=pj(v.es_hw,{}),hl=Object.keys(hw).sort().map(function(x){return hw[x];}).filter(Boolean);
+  if(hl.length){c.appendChild(el('h4','Домашнее задание'));hl.forEach(function(x){c.appendChild(el('div',x));});}
+  c.appendChild(el('h4','Журнал ответов'));var t=el('table'),h=el('tr');['Время','Задание','Ответ',''].forEach(function(x){h.appendChild(el('th',x));});t.appendChild(h);
+  log.slice().reverse().forEach(function(x){var tr=el('tr');tr.appendChild(el('td',fmt(x.t)));tr.appendChild(el('td',x.q));tr.appendChild(el('td',x.a));tr.appendChild(el('td',x.ok?'✓':'✗',x.ok?'ok':'no'));t.appendChild(tr);});
+  c.appendChild(t);app.appendChild(c);});}
+</script></body></html>

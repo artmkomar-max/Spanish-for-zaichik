@@ -331,6 +331,12 @@ textarea.text-answer{min-height:46px;resize:vertical}.mist button{margin:3px 6px
       </section>
     <section class="section" id="home"><div class="section-kicker">10 · Tarea</div><h2>Домашнее задание</h2><p class="lead">Напиши пять фраз о себе. Здесь нет правильных ответов: так слова из урока становятся твоими. Мне будет интересно прочитать, что у тебя получится. Текст сохраняется на этом устройстве.</p><div class="task"><h3>Me llamo …</h3><p>Напиши, как тебя зовут</p><textarea class="text-answer hw" data-k="0" rows="1" placeholder="Me llamo …"></textarea></div><div class="task"><h3>Vivo en …</h3><p>Где ты живёшь</p><textarea class="text-answer hw" data-k="1" rows="1" placeholder="Vivo en …"></textarea></div><div class="task"><h3>Estudio …</h3><p>Что ты изучаешь</p><textarea class="text-answer hw" data-k="2" rows="1" placeholder="Estudio …"></textarea></div><div class="task"><h3>No hablo …</h3><p>На каком языке ты не говоришь</p><textarea class="text-answer hw" data-k="3" rows="1" placeholder="No hablo …"></textarea></div><div class="task"><h3>¿Dónde …?</h3><p>Задай вопрос со словом «где»</p><textarea class="text-answer hw" data-k="4" rows="1" placeholder="¿Dónde …?"></textarea></div>
 <div class="callout"><strong>Пример:</strong> Me llamo Katia. Vivo en Alicante. Estudio español. No hablo inglés. ¿Dónde vives?</div><div class="btn-row"><button class="btn" id="hwCopy">Скопировать мои фразы</button></div><p class="tip" id="hwMsg"></p>
+<h3>Мои результаты</h3>
+<p class="tip">Твои ответы сохраняются только на этом устройстве. Если захочешь, отправь их Артёму, чтобы вместе разобрать ошибки.</p>
+<div class="callout" id="resSummary"></div>
+<div class="btn-row"><button class="btn" id="resShare">Поделиться…</button><button class="btn secondary" id="resCopy">Скопировать</button><button class="btn secondary" id="resDownload">Скачать файлом</button><button class="btn secondary hidden" id="resSend">Отправить Артёму</button></div>
+<p class="tip" id="resMsg"></p>
+<details><summary>Показать журнал ответов</summary><div id="resList" class="tip"></div></details>
 <div class="footer-nav"><button class="btn secondary" data-prev="final">← Назад</button><span></span></div></section></main>
   </div>
 </div>
@@ -421,7 +427,7 @@ document.getElementById('completeLesson').addEventListener('click',()=>{
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!.,]/g,'').replace(/\s+/g,' ').trim();
 document.querySelectorAll('.task[data-fill]').forEach(task=>{
  const inp=task.querySelector('input'),fb=task.querySelector('.feedback');
- const check=()=>{const ok=task.dataset.fill.split('|').map(norm).includes(norm(inp.value));
+ const check=()=>{const ok=task.dataset.fill.split('|').map(norm).includes(norm(inp.value));record(task,inp.value,ok);
   if(ok){wrong.delete(task.dataset.task);saveWrong();fb.textContent=praise()+'¡Correcto! '+task.dataset.expl;fb.className='feedback good';completed.add(task.dataset.task);updateProgress();}
   else{wrong.add(task.dataset.task);saveWrong();fb.textContent='Пока не то. Проверь порядок слов и форму глагола.';fb.className='feedback bad';}};
  task.querySelector('.fillcheck').addEventListener('click',check);
@@ -489,8 +495,39 @@ document.getElementById('hwCopy').onclick=()=>{const txt=hws.map(h=>h.value.trim
 (function(){const g=document.getElementById('greet');const today=new Date().toLocaleDateString('sv');let st=JSON.parse(localStorage.getItem('es_streak')||'{}');
  if(st.last!==today){const y=new Date(Date.now()-864e5).toLocaleDateString('sv');st={last:today,n:st.last===y?(st.n||0)+1:1};localStorage.setItem('es_streak',JSON.stringify(st));}
  g.textContent='¡Hola, Катя! 🔥 Дней подряд: '+st.n;})();
+
+// ---- журнал ответов ----
+// Чтобы ответы приходили автоматически, создай Google Форму и впиши сюда адрес отправки и номер поля (см. инструкцию). Если пусто, кнопки «Отправить» не будет.
+const RESULTS_FORM={url:'',field:''};
+let alog=[];try{alog=JSON.parse(localStorage.getItem('es_log')||'[]');}catch(e){}
+function record(task,answer,ok){const id=task.dataset.task;const h=(task.querySelector('h3')||{}).textContent||id;const q=(task.querySelector('p')||{}).textContent||'';
+ alog.push({id,q:(h+(q?' — '+q:'')).replace(/\s+/g,' ').slice(0,150),a:String(answer).replace(/\s+/g,' ').slice(0,120),ok:!!ok,t:Date.now()});
+ if(alog.length>1500)alog=alog.slice(-1500);try{localStorage.setItem('es_log',JSON.stringify(alog));}catch(e){}renderResults();}
+document.addEventListener('click',e=>{const o=e.target.closest('.option');if(!o)return;const t=o.closest('.task[data-task]');if(!t||t.dataset.pairs)return;
+ if(o.classList.contains('correct')||o.classList.contains('wrong'))record(t,o.textContent,o.classList.contains('correct'));});
+function resultsText(){const first={},tries={};alog.forEach(r=>{tries[r.id]=(tries[r.id]||0)+1;if(!(r.id in first))first[r.id]=r.ok;});
+ const ids=Object.keys(first),good=ids.filter(i=>first[i]).length;let seen={};
+ let t='Результаты Кати, урок 1 ('+new Date().toLocaleDateString('ru')+')\n';
+ t+='Заданий выполнено: '+ids.length+'. С первой попытки верно: '+good+' ('+(ids.length?Math.round(good/ids.length*100):0)+'%).\n';
+ const wr=[...wrong];if(wr.length)t+='Сейчас с ошибкой: '+wr.join(', ')+'.\n';
+ t+='\n--- Ответы ---\n';alog.forEach(r=>{seen[r.id]=(seen[r.id]||0)+1;t+=(r.ok?'[+] ':'[-] ')+r.q+' → '+r.a+(tries[r.id]>1?' (попытка '+seen[r.id]+')':'')+'\n';});
+ let hw={};try{hw=JSON.parse(localStorage.getItem('es_hw')||'{}');}catch(e){}const lines=Object.keys(hw).sort().map(k=>hw[k]).filter(Boolean);
+ if(lines.length)t+='\n--- Домашнее задание ---\n'+lines.join('\n')+'\n';return t;}
+function renderResults(){const box=document.getElementById('resSummary');if(!box)return;const first={};alog.forEach(r=>{if(!(r.id in first))first[r.id]=r.ok;});
+ const n=Object.keys(first).length,g=Object.values(first).filter(Boolean).length;
+ box.textContent=n?'Выполнено заданий: '+n+'. С первой попытки верно: '+g+' ('+Math.round(g/n*100)+'%). Сейчас с ошибкой: '+wrong.size+'.':'Пока нет ответов. Они появятся здесь, когда начнёшь выполнять задания.';
+ const L=document.getElementById('resList');L.textContent='';alog.slice(-60).reverse().forEach(r=>{const d=document.createElement('div');d.textContent=(r.ok?'✓ ':'✗ ')+r.q+' → '+r.a;L.appendChild(d);});}
+const rm=document.getElementById('resMsg');
+document.getElementById('resCopy').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(resultsText()):Promise.reject()).then(()=>rm.textContent='Скопировано. Можно вставить в сообщение.',()=>rm.textContent='Не получилось скопировать. Попробуй «Скачать файлом».');};
+document.getElementById('resShare').onclick=()=>{const txt=resultsText();if(navigator.share){navigator.share({title:'Мои результаты',text:txt}).catch(()=>{});}else{document.getElementById('resCopy').click();}};
+document.getElementById('resDownload').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([resultsText()],{type:'text/plain;charset=utf-8'}));a.download='resultados_leccion1.txt';document.body.appendChild(a);a.click();a.remove();};
+if(RESULTS_FORM.url&&RESULTS_FORM.field){const b=document.getElementById('resSend');b.classList.remove('hidden');b.onclick=()=>{fetch(RESULTS_FORM.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:RESULTS_FORM.field+'='+encodeURIComponent(resultsText())}).then(()=>rm.textContent='Отправлено, спасибо!',()=>rm.textContent='Не получилось отправить. Попробуй «Поделиться».');};}
+renderResults();
 renderMistakes();
 updateProgress();
 </script>
+<script>window.SYNC_LESSONS={leccion1:{es_lesson1_done:'union',es_log:'log',es_wrong:'lww',es_hw:'lww'}};</script>
+<script src="firebase-config.js"></script>
+<script src="sync.js"></script>
 </body>
 </html>

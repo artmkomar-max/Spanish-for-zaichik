@@ -61,14 +61,18 @@ a.lesson:hover{border-color:#9bb6a2}
   <p class="sign">Не торопись, у тебя всё получается. — Артём</p>
 </div>
 <script>
-// Показывает прогресс урока 1 (он хранится в браузере этого же сайта)
-try{
+// Показывает прогресс урока 1 (берётся из браузера; после входа в аккаунт обновляется из облака)
+function render(){try{
   const sections=['intro','pronouns','order','negation','questions','vocab','dialog','practice','final','home'];
   const done=new Set(JSON.parse(localStorage.getItem('es_lesson1_done')||'[]'));
   const pct=Math.round(sections.filter(s=>done.has(s)).length/sections.length*100);
   document.getElementById('p1').style.width=pct+'%';
   document.getElementById('b1').textContent=pct===0?'Начать':pct>=100?'Пройден ✓':pct+'%';
-}catch(e){}
+}catch(e){}}
+render();window.addEventListener('sync:done',render);
 </script>
+<script>window.SYNC_LESSONS={leccion1:{es_lesson1_done:'union',es_log:'log',es_wrong:'lww',es_hw:'lww'}};</script>
+<script src="firebase-config.js"></script>
+<script src="sync.js"></script>
 </body>
 </html>
