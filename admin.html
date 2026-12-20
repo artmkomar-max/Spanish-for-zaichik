@@ -29,7 +29,8 @@ if(!cfg.apiKey){who.textContent='Сначала заполни firebase-config.j
    if(!window.ADMIN_EMAIL||u.email!==window.ADMIN_EMAIL){who.textContent='У этого аккаунта ('+u.email+') нет доступа.';var o=el('button','Выйти','s');o.onclick=function(){auth.signOut();};app.appendChild(o);return;}
    who.textContent='Администратор: '+u.email;list();});
  }).catch(function(){who.textContent='Не удалось загрузить Firebase.';});}
-async function list(){app.textContent='Загрузка…';
+async function list(){try{await list2();}catch(e){app.textContent='';who.textContent='Ошибка: '+(e.code||'')+' '+(e.message||e)+'. Если это permission-denied: проверь правила Firestore и что ты вошёл через Google.';}}
+async function list2(){app.textContent='Загрузка…';
  var us=await db.collection('users').get(),rows=[];
  for(var d of us.docs){var ls=await db.collection('users').doc(d.id).collection('lessons').get(),m={};ls.forEach(function(x){m[x.id]=x.data();});rows.push({id:d.id,p:d.data(),l:m});}
  rows.sort(function(a,b){return (b.p.lastSeen||0)-(a.p.lastSeen||0);});
@@ -50,7 +51,14 @@ function detail(r){app.textContent='';var back=el('button','← К списку'
   var wr=pj(v.es_wrong,[]);c.appendChild(el('p','Сейчас с ошибкой: '+(wr.length?wr.join(', '):'нет')));
   var hw=pj(v.es_hw,{}),hl=Object.keys(hw).sort().map(function(x){return hw[x];}).filter(Boolean);
   if(hl.length){c.appendChild(el('h4','Домашнее задание'));hl.forEach(function(x){c.appendChild(el('div',x));});}
-  c.appendChild(el('h4','Журнал ответов'));var t=el('table'),h=el('tr');['Время','Задание','Ответ',''].forEach(function(x){h.appendChild(el('th',x));});t.appendChild(h);
-  log.slice().reverse().forEach(function(x){var tr=el('tr');tr.appendChild(el('td',fmt(x.t)));tr.appendChild(el('td',x.q));tr.appendChild(el('td',x.a));tr.appendChild(el('td',x.ok?'✓':'✗',x.ok?'ok':'no'));t.appendChild(tr);});
-  c.appendChild(t);app.appendChild(c);});}
+  c.appendChild(el('h4','Ответы по заданиям'));
+  var groups={},order=[];log.forEach(function(x){if(!groups[x.id]){groups[x.id]=[];order.push(x.id);}groups[x.id].push(x);});
+  var t=el('table'),h=el('tr');['Задание','Первый ответ','Последний ответ','Попыток','Итог'].forEach(function(x){h.appendChild(el('th',x));});t.appendChild(h);
+  order.forEach(function(id){var g=groups[id],f=g[0],l=g[g.length-1],tr=el('tr');
+   tr.appendChild(el('td',f.q));tr.appendChild(el('td',f.a+(f.ok?'  ✓':'  ✗')));tr.appendChild(el('td',l.a));tr.appendChild(el('td',String(g.length)));tr.appendChild(el('td',l.ok?'✓':'✗',l.ok?'ok':'no'));t.appendChild(tr);});
+  c.appendChild(t);
+  var det=document.createElement('details'),sm=el('summary','Показать все попытки (по времени)');det.appendChild(sm);
+  var t2=el('table'),h2=el('tr');['Время','Задание','Ответ',''].forEach(function(x){h2.appendChild(el('th',x));});t2.appendChild(h2);
+  log.slice().reverse().forEach(function(x){var tr=el('tr');tr.appendChild(el('td',fmt(x.t)));tr.appendChild(el('td',x.q));tr.appendChild(el('td',x.a));tr.appendChild(el('td',x.ok?'✓':'✗',x.ok?'ok':'no'));t2.appendChild(tr);});
+  det.appendChild(t2);c.appendChild(det);app.appendChild(c);});}
 </script></body></html>
