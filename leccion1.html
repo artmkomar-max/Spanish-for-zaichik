@@ -441,7 +441,7 @@ function saveWrong(){localStorage.setItem('es_wrong',JSON.stringify([...wrong]))
 function renderMistakes(){const box=document.getElementById('mistakes');const ids=[...wrong].filter(id=>document.querySelector('[data-task="'+id+'"]'));
  if(!ids.length){box.classList.add('hidden');return;}box.classList.remove('hidden');box.innerHTML='<strong>Работа над ошибками ('+ids.length+')</strong><br>Вернись к этим заданиям:<br>';
  ids.forEach(id=>{const t=document.querySelector('[data-task="'+id+'"]');const b=document.createElement('button');b.className='btn secondary';b.textContent=t.querySelector('h3').textContent.slice(0,34);b.onclick=()=>{go(t.closest('.section').id);setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'center'}),150);};box.appendChild(b);});}
-document.addEventListener('click',e=>{const o=e.target.closest('.option');if(!o)return;const t=o.closest('.task[data-task]');if(!t)return;
+document.addEventListener('click',e=>{if(window.__restoring)return;const o=e.target.closest('.option');if(!o)return;const t=o.closest('.task[data-task]');if(!t)return;
  if(o.classList.contains('wrong'))wrong.add(t.dataset.task);else if(o.classList.contains('correct'))wrong.delete(t.dataset.task);saveWrong();});
 // speech
 function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#244d3b;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;max-width:90%';document.body.appendChild(t);}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3500);}
@@ -500,7 +500,7 @@ document.getElementById('hwCopy').onclick=()=>{const txt=hws.map(h=>h.value.trim
 // Чтобы ответы приходили автоматически, создай Google Форму и впиши сюда адрес отправки и номер поля (см. инструкцию). Если пусто, кнопки «Отправить» не будет.
 const RESULTS_FORM={url:'',field:''};
 let alog=[];try{alog=JSON.parse(localStorage.getItem('es_log')||'[]');}catch(e){}
-function record(task,answer,ok){const id=task.dataset.task;const h=(task.querySelector('h3')||{}).textContent||id;const q=(task.querySelector('p')||{}).textContent||'';
+function record(task,answer,ok){if(window.__restoring)return;const id=task.dataset.task;const h=(task.querySelector('h3')||{}).textContent||id;const q=(task.querySelector('p')||{}).textContent||'';
  alog.push({id,q:(h+(q?' — '+q:'')).replace(/\s+/g,' ').slice(0,150),a:String(answer).replace(/\s+/g,' ').slice(0,120),ok:!!ok,t:Date.now()});
  if(alog.length>1500)alog=alog.slice(-1500);try{localStorage.setItem('es_log',JSON.stringify(alog));}catch(e){}renderResults();}
 document.addEventListener('click',e=>{const o=e.target.closest('.option');if(!o)return;const t=o.closest('.task[data-task]');if(!t||t.dataset.pairs)return;
@@ -523,6 +523,14 @@ document.getElementById('resShare').onclick=()=>{const txt=resultsText();if(navi
 document.getElementById('resDownload').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([resultsText()],{type:'text/plain;charset=utf-8'}));a.download='resultados_leccion1.txt';document.body.appendChild(a);a.click();a.remove();};
 if(RESULTS_FORM.url&&RESULTS_FORM.field){const b=document.getElementById('resSend');b.classList.remove('hidden');b.onclick=()=>{fetch(RESULTS_FORM.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:RESULTS_FORM.field+'='+encodeURIComponent(resultsText())}).then(()=>rm.textContent='Отправлено, спасибо!',()=>rm.textContent='Не получилось отправить. Попробуй «Поделиться».');};}
 renderResults();
+// ---- восстановление ответов после обновления страницы ----
+(function(){window.__restoring=true;try{
+ const last={};alog.forEach(r=>{last[r.id]=r;});
+ Object.keys(last).forEach(id=>{const t=document.querySelector('.task[data-task="'+id+'"]');if(!t||t.dataset.pairs)return;const r=last[id];
+  if(t.dataset.fill!==undefined){const inp=t.querySelector('input');if(inp){inp.value=r.a;const b=t.querySelector('.fillcheck');if(b)b.click();}}
+  else{const o=[...t.querySelectorAll('.option')].find(x=>x.textContent.trim()===r.a);if(o)o.click();}});
+ document.querySelectorAll('.task[data-pairs]').forEach(t=>{if(!completed.has(t.dataset.task))return;t.querySelectorAll('.option[data-s="0"]').forEach(l=>{const rr=[...t.querySelectorAll('.option[data-s="1"]')].find(x=>x.dataset.k===l.dataset.k);if(rr){l.click();rr.click();}});});
+}catch(e){}window.__restoring=false;})();
 renderMistakes();
 updateProgress();
 </script>
