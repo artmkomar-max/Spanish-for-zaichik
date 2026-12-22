@@ -14,7 +14,7 @@ button{background:#244d3b;color:#fff;border:0;border-radius:10px;padding:9px 14p
 <div id="app"></div></div>
 <script src="firebase-config.js"></script>
 <script>
-var LESSONS={leccion1:{title:'Урок 1',doneKey:'es_lesson1_done',sections:['intro','pronouns','order','negation','questions','vocab','dialog','practice','final','home']}};
+var LESSONS={leccion1:{title:'Урок 1',doneKey:'es_lesson1_done',sections:['intro','pronouns','order','negation','questions','vocab','dialog','practice','final','home']},leccion2:{title:'Урок 2',doneKey:'es2_done',logKey:'es2_log',wrongKey:'es2_wrong',hwKey:'es2_hw',sections:['intro','verbs','ar','erir','ser','decode','vocab','dialog','practice','final','home']}};
 var B='https://www.gstatic.com/firebasejs/10.14.1/',cfg=window.FIREBASE_CONFIG||{};
 var app=document.getElementById('app'),who=document.getElementById('who'),db,auth;
 function el(t,txt,cls){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;}
@@ -45,11 +45,11 @@ function detail(r){app.textContent='';var back=el('button','← К списку'
  app.appendChild(el('h2',(r.p.name||'Без имени')+' · '+(r.p.email||'')));
  if(r.p.streak)app.appendChild(el('p','Серия дней: '+r.p.streak.n+' (последний день '+r.p.streak.last+')','m'));
  Object.keys(LESSONS).forEach(function(k){var L=LESSONS[k],v=(r.l[k]||{}).values||{};var c=el('div','','card');c.appendChild(el('h3',L.title));
-  var log=pj(v.es_log,[]),first={},tries={};log.forEach(function(x){tries[x.id]=(tries[x.id]||0)+1;if(!(x.id in first))first[x.id]=x.ok;});
+  var log=pj(v[L.logKey||'es_log'],[]),first={},tries={};log.forEach(function(x){tries[x.id]=(tries[x.id]||0)+1;if(!(x.id in first))first[x.id]=x.ok;});
   var ids=Object.keys(first),good=ids.filter(function(i){return first[i];}).length;
   c.appendChild(el('p','Заданий выполнено: '+ids.length+'. С первой попытки верно: '+good+(ids.length?' ('+Math.round(good/ids.length*100)+'%)':'')+'.'));
-  var wr=pj(v.es_wrong,[]);c.appendChild(el('p','Сейчас с ошибкой: '+(wr.length?wr.join(', '):'нет')));
-  var hw=pj(v.es_hw,{}),hl=Object.keys(hw).sort().map(function(x){return hw[x];}).filter(Boolean);
+  var wr=pj(v[L.wrongKey||'es_wrong'],[]);c.appendChild(el('p','Сейчас с ошибкой: '+(wr.length?wr.join(', '):'нет')));
+  var hw=pj(v[L.hwKey||'es_hw'],{}),hl=Object.keys(hw).sort().map(function(x){return hw[x];}).filter(Boolean);
   if(hl.length){c.appendChild(el('h4','Домашнее задание'));hl.forEach(function(x){c.appendChild(el('div',x));});}
   c.appendChild(el('h4','Ответы по заданиям'));
   var groups={},order=[];log.forEach(function(x){if(!groups[x.id]){groups[x.id]=[];order.push(x.id);}groups[x.id].push(x);});

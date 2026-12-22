@@ -54,7 +54,11 @@ a.lesson:hover{border-color:#9bb6a2}
     <span class="badge" id="b1">Начать</span>
   </a>
 
-  <div class="lesson soon"><div class="num">2</div><div class="info"><b>Глаголы</b><span>Скоро, уже готовлю</span></div><span class="badge">Скоро</span></div>
+  <a class="lesson" href="leccion2.html">
+    <div class="num">2</div>
+    <div class="info"><b>Глаголы, часть 1</b><span>Инфинитив, настоящее время (-ar, -er, -ir), глагол ser</span><div class="bar"><i id="p2"></i></div></div>
+    <span class="badge" id="b2">Начать</span>
+  </a>
   <div class="lesson soon"><div class="num">3</div><div class="info"><b>Урок 3</b><span>Скоро</span></div><span class="badge">Скоро</span></div>
   <div class="lesson soon"><div class="num">4</div><div class="info"><b>Урок 4</b><span>Скоро</span></div><span class="badge">Скоро</span></div>
 
@@ -62,16 +66,15 @@ a.lesson:hover{border-color:#9bb6a2}
 </div>
 <script>
 // Показывает прогресс урока 1 (берётся из браузера; после входа в аккаунт обновляется из облака)
-function render(){try{
-  const sections=['intro','pronouns','order','negation','questions','vocab','dialog','practice','final','home'];
-  const done=new Set(JSON.parse(localStorage.getItem('es_lesson1_done')||'[]'));
-  const pct=Math.round(sections.filter(s=>done.has(s)).length/sections.length*100);
-  document.getElementById('p1').style.width=pct+'%';
-  document.getElementById('b1').textContent=pct===0?'Начать':pct>=100?'Пройден ✓':pct+'%';
-}catch(e){}}
+function pctOf(key,sections){try{const done=new Set(JSON.parse(localStorage.getItem(key)||'[]'));return Math.round(sections.filter(x=>done.has(x)).length/sections.length*100);}catch(e){return 0;}}
+function show(n,pct){document.getElementById('p'+n).style.width=pct+'%';document.getElementById('b'+n).textContent=pct===0?'Начать':pct>=100?'Пройден ✓':pct+'%';}
+function render(){
+  show(1,pctOf('es_lesson1_done',['intro','pronouns','order','negation','questions','vocab','dialog','practice','final','home']));
+  show(2,pctOf('es2_done',['intro','verbs','ar','erir','ser','decode','vocab','dialog','practice','final','home']));
+}
 render();window.addEventListener('sync:done',render);
 </script>
-<script>window.SYNC_LESSONS={leccion1:{es_lesson1_done:'union',es_log:'log',es_wrong:'lww',es_hw:'lww'}};</script>
+<script>window.SYNC_LESSONS={leccion1:{es_lesson1_done:'union',es_log:'log',es_wrong:'lww',es_hw:'lww'},leccion2:{es2_done:'union',es2_log:'log',es2_wrong:'lww',es2_hw:'lww'}};</script>
 <script src="firebase-config.js"></script>
 <script src="sync.js"></script>
 </body>
