@@ -12,6 +12,7 @@ function schedule(){if(!user)return;clearTimeout(pushT);pushT=setTimeout(push,25
 function parse(s,d){try{return s?JSON.parse(s):d;}catch(e){return d;}}
 function merge(type,lv,cv,lt,ct){
  if(cv==null)return lv;if(lv==null)return cv;
+ if(type==='max'){return String(Math.max(parseInt(lv,10)||0,parseInt(cv,10)||0));}
  if(type==='union'){return JSON.stringify(Array.from(new Set(parse(lv,[]).concat(parse(cv,[])))));}
  if(type==='log'){var m={};parse(lv,[]).concat(parse(cv,[])).forEach(function(r){m[r.id+'|'+r.t]=r;});
   return JSON.stringify(Object.keys(m).map(function(k){return m[k];}).sort(function(a,b){return a.t-b.t;}).slice(-1500));}

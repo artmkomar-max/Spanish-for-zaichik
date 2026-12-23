@@ -33,13 +33,14 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:a
 .mcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mcols .option.sel{border-color:var(--green);background:var(--green2)}.mcols .option:disabled{opacity:1}
 .greet{margin-top:16px;color:#dce7df;font-size:14px}.greet input{padding:6px 10px;border-radius:8px;border:0;margin-right:6px}.greet button{padding:6px 10px;border-radius:8px;border:0;background:var(--gold);color:#202722;font-weight:700}
 textarea.text-answer{min-height:46px;resize:vertical}.mist button{margin:3px 6px 3px 0}
+.homebtn{display:inline-block;border:1px solid #e4e9e4;background:#fff;color:#202722;border-radius:999px;padding:7px 14px;font:600 13px system-ui,sans-serif;text-decoration:none}.homebtn:hover{border-color:#9bb6a2}
 </style>
 </head>
 <body>
 <div class="shell">
   <header class="top">
     <div class="brand"><div class="mark">¡</div><span>ESPAÑOL <span class="muted">/ desde cero</span></span></div>
-    <span class="tag">NIVEL A0 → A1</span>
+    <a class="homebtn" href="index.html">← На главную</a><span class="tag">NIVEL A0 → A1</span>
   </header>
   <section class="hero">
     <div>
@@ -378,7 +379,7 @@ document.querySelectorAll('.task[data-task]').forEach(task=>{
     opts.forEach(x=>x.classList.remove('selected','correct','wrong'));
     o.classList.add('selected');
     if(o.dataset.answer===keys[id][0]){o.classList.add('correct');fb.textContent=praise()+keys[id][1];fb.className='feedback good';}
-    else{ o.classList.add('wrong');fb.textContent=['Не совсем. Попробуй ещё раз и вспомни правило.','Почти! Подумай ещё чуть-чуть, у тебя получится.','Не страшно, ошибки так и запоминаются. Попробуй ещё раз.'][Math.random()*3|0];fb.className='feedback bad';}
+    else{ o.classList.add('wrong');const why=(keys[id][2]||{})[o.dataset.answer];fb.textContent=tryLabel(id,0)+(why||('Не подходит: «'+o.textContent.trim()+'». Вспомни правило: '+keys[id][1]))+' Попробуй ещё раз.';fb.className='feedback bad';}
     if(o.dataset.answer===keys[id][0]){completed.add(id);updateProgress();}
   }));
 });
@@ -429,11 +430,19 @@ document.querySelectorAll('.task[data-fill]').forEach(task=>{
  const inp=task.querySelector('input'),fb=task.querySelector('.feedback');
  const check=()=>{const ok=task.dataset.fill.split('|').map(norm).includes(norm(inp.value));record(task,inp.value,ok);
   if(ok){wrong.delete(task.dataset.task);saveWrong();fb.textContent=praise()+'¡Correcto! '+task.dataset.expl;fb.className='feedback good';completed.add(task.dataset.task);updateProgress();}
-  else{wrong.add(task.dataset.task);saveWrong();fb.textContent='Пока не то. Проверь порядок слов и форму глагола.';fb.className='feedback bad';}};
+  else{wrong.add(task.dataset.task);saveWrong();fb.textContent=tryLabel(task.dataset.task,1)+diagnose(task,inp.value)+' Попробуй ещё раз.';fb.className='feedback bad';}};
  task.querySelector('.fillcheck').addEventListener('click',check);
  inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
 });
 
+
+function tryLabel(id,cur){if(window.__restoring)return '';const n=alog.filter(r=>r.id===id).length+(cur?0:1);return 'Попытка '+n+'. ';}
+function diagnose(task,val){const ans=task.dataset.fill.split('|').map(norm),u=norm(val);if(!u)return 'Поле пустое: впиши ответ.';
+ const ut=u.split(' '),at=ans.map(a=>a.split(' '));
+ if(at.some(a=>a.length===ut.length&&[...a].sort().join()===[...ut].sort().join()))return 'Слова верные, но порядок другой. Вспомни схему: кто → действие → дополнение, а no стоит прямо перед глаголом.';
+ if(at.some(a=>ut.length<a.length&&ut.every(w=>a.includes(w))))return 'Не хватает слов: используй все слова, которые даны в задании.';
+ if(at.some(a=>ut.length>a.length&&a.every(w=>ut.includes(w))))return 'Есть лишние слова: используй только те, что даны в задании.';
+ return task.dataset.hint||'Где-то неверное слово. Перечитай теорию этого раздела и проверь написание.';}
 function praise(){return Math.random()<.4?['Молодец, зайка! ','Умница! ','Отлично, Катя! ','Вот так, солнышко! '][Math.random()*4|0]:'';}
 const LOVE_NOTE='Мне очень нравится, как ты учишься, Катя. Следующий урок уже в работе 🙂'; // ← замени на своё сообщение
 const wrong=new Set(JSON.parse(localStorage.getItem('es_wrong')||'[]'));

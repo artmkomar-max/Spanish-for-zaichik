@@ -44,6 +44,7 @@ async function list2(){app.textContent='Загрузка…';
 function detail(r){app.textContent='';var back=el('button','← К списку','s');back.onclick=list;app.appendChild(back);
  app.appendChild(el('h2',(r.p.name||'Без имени')+' · '+(r.p.email||'')));
  if(r.p.streak)app.appendChild(el('p','Серия дней: '+r.p.streak.n+' (последний день '+r.p.streak.last+')','m'));
+ var pv=(r.l.practice||{}).values;if(pv){var pc=el('div','','card');pc.appendChild(el('h3','Практика'));pc.appendChild(el('p','Рекорд серии: '+(pv.es_pr_best||0)+'. Всего верных ответов: '+(pv.es_pr_total||0)+'. Текущая серия: '+(pv.es_pr_cur||0)+'.'));app.appendChild(pc);}
  Object.keys(LESSONS).forEach(function(k){var L=LESSONS[k],v=(r.l[k]||{}).values||{};var c=el('div','','card');c.appendChild(el('h3',L.title));
   var log=pj(v[L.logKey||'es_log'],[]),first={},tries={};log.forEach(function(x){tries[x.id]=(tries[x.id]||0)+1;if(!(x.id in first))first[x.id]=x.ok;});
   var ids=Object.keys(first),good=ids.filter(function(i){return first[i];}).length;
