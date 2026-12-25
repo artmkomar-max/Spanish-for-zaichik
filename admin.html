@@ -14,7 +14,7 @@ button{background:#244d3b;color:#fff;border:0;border-radius:10px;padding:9px 14p
 <div id="app"></div></div>
 <script src="firebase-config.js"></script>
 <script>
-var LESSONS={leccion1:{title:'Урок 1',doneKey:'es_lesson1_done',sections:['intro','pronouns','order','negation','questions','vocab','dialog','practice','final','home']},leccion2:{title:'Урок 2',doneKey:'es2_done',logKey:'es2_log',wrongKey:'es2_wrong',hwKey:'es2_hw',sections:['intro','verbs','ar','erir','ser','decode','vocab','dialog','practice','final','home']}};
+var LESSONS={leccion1:{title:'Урок 1',doneKey:'es_lesson1_done',sections:['intro','pronouns','order','negation','questions','vocab','dialog','practice','final','home']},leccion2:{title:'Урок 2',doneKey:'es2_done',logKey:'es2_log',wrongKey:'es2_wrong',hwKey:'es2_hw',sections:['intro','verbs','ar','erir','ser','decode','vocab','dialog','practice','final','home']},leccion3:{title:'Урок 3',doneKey:'es3_done',logKey:'es3_log',wrongKey:'es3_wrong',hwKey:'es3_hw',sections:['intro','estar','serestar','hay','tener','vocab','dialog','practice','final','home']}};
 var B='https://www.gstatic.com/firebasejs/10.14.1/',cfg=window.FIREBASE_CONFIG||{};
 var app=document.getElementById('app'),who=document.getElementById('who'),db,auth;
 function el(t,txt,cls){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;}
